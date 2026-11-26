@@ -127,6 +127,23 @@
   font-size: 1.05rem;
 }
 
+.rdl-cover--img {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  min-height: unset;
+}
+
+.rdl-cover--img img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  display: block;
+}
+
 /* ── BUTTONS ── */
 
 .rdl-btn {

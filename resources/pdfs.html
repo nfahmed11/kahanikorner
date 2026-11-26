@@ -32,7 +32,7 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kahani Korner — Worksheets</title>
+    <title>Kahani Korner — Free PDFs &amp; Resources</title>
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/opt/favicon-48.5c00ca9d.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/opt/favicon-180.2cc29c80.png" />
 
@@ -176,6 +176,9 @@
 
       .video-link {
         display: block;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
       }
 
       .video-link:focus-visible {
@@ -213,10 +216,9 @@
     <main class="page-main">
       <section class="cartoons-card">
         <div class="cartoons-header">
-          <h1>Worksheets</h1>
+          <h1>Free PDFs &amp; Resources</h1>
           <p class="subheading">
-            Download printable Urdu worksheets for kids — tracing,
-            comprehension, Islamiat, and more.
+            Free worksheets, storybooks, and printables collected from across the web — download and use at home or in the classroom. All resources are free and cover Urdu reading, writing, grammar, stories, and more.
           </p>
 
         </div>
@@ -660,24 +662,20 @@
         pdfList.forEach((item) => {
           const catSlug = slugifyCategory(item.category);
 
-          const wrapper = document.createElement("div");
-          wrapper.className = "video-wrapper video";
+          const wrapper = document.createElement("a");
+          wrapper.className = "video-wrapper video video-link";
           wrapper.dataset.category = catSlug;
           wrapper.dataset.language = item.language || "Urdu";
-
-          const link = document.createElement("a");
-          link.className = "video-link";
-          link.href = item.file;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
+          wrapper.href = item.file;
+          wrapper.target = "_blank";
+          wrapper.rel = "noopener noreferrer";
 
           const banner = document.createElement("img");
           banner.className = "video-thumb";
           banner.alt = item.name;
           banner.src = getThumbForItem(item); // default
 
-          link.appendChild(banner);
-          wrapper.appendChild(link);
+          wrapper.appendChild(banner);
 
           const body = document.createElement("div");
           body.className = "video-body";
