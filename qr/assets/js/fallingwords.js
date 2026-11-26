@@ -212,9 +212,9 @@ const S = {
 const SFX = { correct: null, wrong: null, miss: null };
 
 function initAudio() {
-  SFX.correct = gameSound("/qr/assets/audio/success.wav");
-  SFX.wrong = gameSound("/qr/assets/audio/incorrect.wav");
-  SFX.miss = gameSound("/qr/assets/audio/incorrect.wav");
+  SFX.correct = gameSound("/qr/assets/audio/success.mp3");
+  SFX.wrong = gameSound("/qr/assets/audio/incorrect.mp3");
+  SFX.miss = gameSound("/qr/assets/audio/incorrect.mp3");
 }
 
 function playCorrectSound() {

@@ -323,6 +323,11 @@ var storyTalkPrompts = [
 
   function getStoryLines() {
     var i = getCurrentIssue() || {};
+    var ftkStory = ((i.fillTheKahani || {}).story || {}).lines;
+
+    if (Array.isArray(ftkStory) && ftkStory.length > 0) {
+      return ftkStory;
+    }
 
     return Array.isArray((i.story || {}).lines)
       ? i.story.lines
@@ -2159,22 +2164,51 @@ var storyTalkPrompts = [
           "";
       }
 
+      // First pass: direct hit on a blank
+      var check = el;
       while (
-        el &&
-        el !==
+        check &&
+        check !==
           document.body
       ) {
         if (
-          el.classList &&
-          el.classList.contains(
+          check.classList &&
+          check.classList.contains(
             "ftk-blank--empty"
           )
         ) {
-          return el;
+          return check;
         }
 
-        el =
-          el.parentElement;
+        check =
+          check.parentElement;
+      }
+
+      // Second pass: anywhere on a slot card that still has an unfilled blank
+      check = el;
+      while (
+        check &&
+        check !==
+          document.body
+      ) {
+        if (
+          check.classList &&
+          check.classList.contains(
+            "ftk-slot"
+          )
+        ) {
+          var slotBlank =
+            check.querySelector(
+              ".ftk-blank--empty"
+            );
+
+          if (slotBlank) {
+            return slotBlank;
+          }
+        }
+
+        check =
+          check.parentElement;
       }
 
       return null;

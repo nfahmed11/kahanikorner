@@ -15,8 +15,8 @@ const CARD_COLORS = [
 // --------------------
 const audio = {
   sparkle: gameSound("/qr/assets/audio/sparkle.mp3"),
-  correct: gameSound("/qr/assets/audio/success.wav"),
-  incorrect: gameSound("/qr/assets/audio/incorrect.wav"),
+  correct: gameSound("/qr/assets/audio/success.mp3"),
+  incorrect: gameSound("/qr/assets/audio/incorrect.mp3"),
 };
 
 // --------------------

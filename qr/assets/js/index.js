@@ -7,7 +7,6 @@
 const PRACTICE_GAMES = [
   { id: "flashcards", label: "Flashcards", href: "/qr/assets/html/flashcards.html" },
   { id: "quiz", label: "Quiz", href: "/qr/assets/html/quiz.html" },
-  { id: "fillblank", label: "Fill in the Blank", href: "/qr/assets/html/fillblank.html" },
   { id: "matching", label: "Picture Match", href: "/qr/assets/html/matching.html" },
   { id: "riddles", label: "Riddles", href: "/qr/assets/html/riddles.html" },
   { id: "memory", label: "Memory Game", href: "/qr/assets/html/memory.html" },
@@ -170,17 +169,38 @@ function renderHeader() {
   const title = config.title || "Kahani Korner Story";
 
   document.title = `Kahani Korner | ${title}`;
+  if (pageTitle) pageTitle.textContent = `Kahani Korner | ${title}`;
 
-  if (pageTitle) {
-    pageTitle.textContent = `Kahani Korner | ${title}`;
-  }
+  // Hide old h1 and book-placeholder (replaced by masthead below)
+  if (storyTitleEl) storyTitleEl.style.display = "none";
+  if (bookCoverEl) bookCoverEl.style.display = "none";
 
-  if (storyTitleEl) {
-    storyTitleEl.textContent = title;
-  }
+  // Build masthead section matching the retro preview
+  const coverHtml = config.coverImage
+    ? `<div class="masthead-cover"><div class="cover-mat"><img src="${config.coverImage}" alt="${title.replace(/"/g, "&quot;")} cover" /></div></div>`
+    : "";
 
-  if (bookCoverEl && config.coverImage) {
-    bookCoverEl.style.backgroundImage = `url("${config.coverImage}")`;
+  const masthead = document.createElement("div");
+  masthead.className = "masthead";
+  masthead.innerHTML = `
+    <div class="masthead-inner">
+      <div class="masthead-text">
+        <div class="masthead-brand">The Kahani Times</div>
+        <div class="masthead-rule"></div>
+        <div class="masthead-title">${title}</div>
+      </div>
+      ${coverHtml}
+    </div>
+  `;
+
+  // Insert after <header>, removing any previous masthead first
+  const existing = document.querySelector(".masthead");
+  if (existing) existing.remove();
+  const headerEl = document.querySelector("header");
+  if (headerEl) {
+    headerEl.insertAdjacentElement("afterend", masthead);
+  } else {
+    document.body.insertAdjacentElement("afterbegin", masthead);
   }
 }
 
@@ -193,13 +213,149 @@ const HELPER_TEXT = {
   allstory: "Browse everything",
   flashcards: "Flip and learn",
   quiz: "Test what you know",
-  fillblank: "Complete the sentence",
   matching: "Match words to images",
   riddles: "Guess the word",
   memory: "Find matching pairs",
   wordsearch: "Spot hidden words",
   speedgrid: "Tap fast and win",
   fallingwords: "Catch words in time",
+};
+
+// Card illustrations — exact SVGs from the retro preview
+const RETRO_CARD_ILLOS = {
+  audio: `<svg class="card-illo" viewBox="0 0 80 56" fill="none" aria-hidden="true">
+    <rect x="2" y="4" width="76" height="48" rx="7" fill="#ff8a8a" stroke="#3d1a52" stroke-width="2"/>
+    <rect x="11" y="10" width="58" height="20" rx="3" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="17" y1="16" x2="63" y2="16" stroke="#3d1a52" stroke-width="1.2"/>
+    <line x1="17" y1="20" x2="55" y2="20" stroke="#c8b0a0" stroke-width="0.9"/>
+    <line x1="17" y1="24" x2="47" y2="24" stroke="#c8b0a0" stroke-width="0.9"/>
+    <circle cx="24" cy="40" r="10" fill="#fdf8f0" stroke="#3d1a52" stroke-width="2"/>
+    <circle cx="24" cy="40" r="4.5" fill="#ff6b6b" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="24" y1="29" x2="24" y2="33" stroke="#3d1a52" stroke-width="1.2"/>
+    <line x1="24" y1="47" x2="24" y2="51" stroke="#3d1a52" stroke-width="1.2"/>
+    <line x1="13" y1="40" x2="17" y2="40" stroke="#3d1a52" stroke-width="1.2"/>
+    <line x1="31" y1="40" x2="35" y2="40" stroke="#3d1a52" stroke-width="1.2"/>
+    <circle cx="56" cy="40" r="10" fill="#fdf8f0" stroke="#3d1a52" stroke-width="2"/>
+    <circle cx="56" cy="40" r="4.5" fill="#ff6b6b" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="56" y1="29" x2="56" y2="33" stroke="#3d1a52" stroke-width="1.2"/>
+    <line x1="56" y1="47" x2="56" y2="51" stroke="#3d1a52" stroke-width="1.2"/>
+    <line x1="45" y1="40" x2="49" y2="40" stroke="#3d1a52" stroke-width="1.2"/>
+    <line x1="63" y1="40" x2="67" y2="40" stroke="#3d1a52" stroke-width="1.2"/>
+    <path d="M34 38 Q40 32 46 38" stroke="#3d1a52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  keys: `<svg class="card-illo" viewBox="0 0 80 58" fill="none" aria-hidden="true">
+    <rect x="4" y="4" width="56" height="50" rx="3" fill="#fdf8f0" stroke="#3d1a52" stroke-width="2"/>
+    <rect x="4" y="4" width="56" height="13" rx="3" fill="#9474d9" stroke="#3d1a52" stroke-width="2"/>
+    <path d="M46 54 L60 54 L60 40 Z" fill="#c084fc" stroke="#3d1a52" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="11" y1="24" x2="52" y2="24" stroke="#3d1a52" stroke-width="1.1"/>
+    <line x1="11" y1="30" x2="45" y2="30" stroke="#b0a0c0" stroke-width="0.9"/>
+    <rect x="11" y="34" width="22" height="16" fill="none" stroke="#3d1a52" stroke-width="1"/>
+    <line x1="17" y1="34" x2="17" y2="50" stroke="#3d1a52" stroke-width="0.75"/>
+    <line x1="23" y1="34" x2="23" y2="50" stroke="#3d1a52" stroke-width="0.75"/>
+    <line x1="29" y1="34" x2="29" y2="50" stroke="#3d1a52" stroke-width="0.75"/>
+    <line x1="11" y1="40" x2="33" y2="40" stroke="#3d1a52" stroke-width="0.75"/>
+    <line x1="11" y1="46" x2="33" y2="46" stroke="#3d1a52" stroke-width="0.75"/>
+    <path d="M38 43 L43 49 L54 36" stroke="#7c5cbf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>`,
+  fill: `<svg class="card-illo" viewBox="0 0 80 56" fill="none" aria-hidden="true">
+    <rect x="4" y="4" width="54" height="48" rx="4" fill="#fdf8f0" stroke="#3d1a52" stroke-width="2"/>
+    <rect x="4" y="4" width="54" height="11" rx="4" fill="#f472b6" stroke="#3d1a52" stroke-width="2"/>
+    <line x1="11" y1="22" x2="51" y2="22" stroke="#3d1a52" stroke-width="1.1"/>
+    <line x1="11" y1="30" x2="51" y2="30" stroke="#3d1a52" stroke-width="1.1"/>
+    <line x1="11" y1="38" x2="31" y2="38" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="34" y1="38" x2="51" y2="38" stroke="#3d1a52" stroke-width="1.1"/>
+    <line x1="11" y1="46" x2="51" y2="46" stroke="#3d1a52" stroke-width="1.1"/>
+    <g transform="rotate(-38 68 44)">
+      <rect x="62" y="26" width="8" height="28" rx="1.5" fill="#fbbf24" stroke="#3d1a52" stroke-width="1.5"/>
+      <rect x="62" y="26" width="8" height="6" rx="1.5" fill="#e0e0e0" stroke="#3d1a52" stroke-width="1.5"/>
+      <polygon points="62,54 70,54 66,60" fill="#f5d9bb" stroke="#3d1a52" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="64.5,58 67.5,58 66,61.5" fill="#3d1a52"/>
+    </g>
+  </svg>`,
+  bank: `<svg class="card-illo" viewBox="0 0 80 56" fill="none" aria-hidden="true">
+    <rect x="14" y="8" width="52" height="38" rx="4" fill="#5eead4" stroke="#3d1a52" stroke-width="1.5"/>
+    <rect x="8" y="4" width="52" height="38" rx="4" fill="#2ec4b6" stroke="#3d1a52" stroke-width="2"/>
+    <rect x="12" y="0" width="22" height="8" rx="2" fill="#2ec4b6" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="15" y1="17" x2="51" y2="17" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="15" y1="25" x2="45" y2="25" stroke="#3d1a52" stroke-width="1"/>
+    <line x1="15" y1="32" x2="48" y2="32" stroke="#3d1a52" stroke-width="1"/>
+    <circle cx="53" cy="38" r="10" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.5"/>
+    <text id="card-count-badge" x="53" y="42" text-anchor="middle" font-family="Grandstander,sans-serif" font-size="8" font-weight="700" fill="#3d1a52">?</text>
+  </svg>`,
+};
+
+// Game tile illustrations — exact SVGs from the retro preview
+const RETRO_TILE_ILLOS = {
+  flashcards: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <rect x="8" y="4" width="32" height="24" rx="3" fill="#9474d9" stroke="#3d1a52" stroke-width="1.5"/>
+    <rect x="4" y="8" width="32" height="24" rx="3" fill="#c084fc" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="10" y1="16" x2="30" y2="16" stroke="#fdf8f0" stroke-width="1.2"/>
+    <line x1="10" y1="21" x2="24" y2="21" stroke="#fdf8f0" stroke-width="1"/>
+    <line x1="10" y1="26" x2="27" y2="26" stroke="#fdf8f0" stroke-width="1"/>
+  </svg>`,
+  quiz: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <path d="M6 4 h32 a3 3 0 0 1 3 3 v16 a3 3 0 0 1 -3 3 H20 l-6 7 v-7 H6 a3 3 0 0 1 -3 -3 V7 a3 3 0 0 1 3 -3 Z" fill="#fbbf24" stroke="#3d1a52" stroke-width="1.5"/>
+    <path d="M14 15 L20 21 L31 10" stroke="#3d1a52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+  matching: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <rect x="4" y="4" width="22" height="20" rx="2" fill="#5eead4" stroke="#3d1a52" stroke-width="1.5"/>
+    <path d="M8 20 L14 10 L20 20 Z" fill="#2ec4b6" stroke="#3d1a52" stroke-width="1"/>
+    <circle cx="17" cy="12" r="2.5" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1"/>
+    <rect x="28" y="8" width="14" height="12" rx="2" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="30" y1="12" x2="40" y2="12" stroke="#2ec4b6" stroke-width="1.2"/>
+    <line x1="30" y1="16" x2="37" y2="16" stroke="#c0e8e4" stroke-width="1"/>
+    <line x1="26" y1="14" x2="28" y2="14" stroke="#3d1a52" stroke-width="1.5" stroke-linecap="round"/>
+    <polyline points="26,11 29,14 26,17" stroke="#3d1a52" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+  riddles: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <circle cx="22" cy="14" r="10" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.5"/>
+    <circle cx="22" cy="14" r="7" fill="#fce7f3" stroke="none"/>
+    <path d="M18 11 a4 4 0 0 1 8 0 c0 3 -4 3 -4 6" stroke="#be185d" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <circle cx="22" cy="20" r="1.2" fill="#be185d"/>
+    <rect x="17" y="24" width="10" height="3" rx="1" fill="#f9a8d4" stroke="#3d1a52" stroke-width="1"/>
+    <rect x="18.5" y="27" width="7" height="3" rx="1" fill="#f472b6" stroke="#3d1a52" stroke-width="1"/>
+  </svg>`,
+  memory: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <rect x="4" y="4" width="16" height="13" rx="2" fill="#7dd3fc" stroke="#3d1a52" stroke-width="1.5"/>
+    <rect x="24" y="4" width="16" height="13" rx="2" fill="#7dd3fc" stroke="#3d1a52" stroke-width="1.5"/>
+    <rect x="4" y="20" width="16" height="13" rx="2" fill="#38bdf8" stroke="#3d1a52" stroke-width="1.5"/>
+    <rect x="24" y="20" width="16" height="13" rx="2" fill="#38bdf8" stroke="#3d1a52" stroke-width="1.5"/>
+    <text x="12" y="14" text-anchor="middle" font-size="9" fill="#3d1a52">★</text>
+    <text x="32" y="14" text-anchor="middle" font-size="9" fill="#3d1a52">★</text>
+    <text x="12" y="30" text-anchor="middle" font-size="9" fill="#3d1a52" font-weight="700" font-family="Grandstander,sans-serif">?</text>
+    <text x="32" y="30" text-anchor="middle" font-size="9" fill="#3d1a52" font-weight="700" font-family="Grandstander,sans-serif">?</text>
+  </svg>`,
+  wordsearch: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <rect x="4" y="4" width="28" height="28" rx="2" fill="#a7f3d0" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="11" y1="4" x2="11" y2="32" stroke="#3d1a52" stroke-width="0.6"/>
+    <line x1="18" y1="4" x2="18" y2="32" stroke="#3d1a52" stroke-width="0.6"/>
+    <line x1="25" y1="4" x2="25" y2="32" stroke="#3d1a52" stroke-width="0.6"/>
+    <line x1="4" y1="11" x2="32" y2="11" stroke="#3d1a52" stroke-width="0.6"/>
+    <line x1="4" y1="18" x2="32" y2="18" stroke="#3d1a52" stroke-width="0.6"/>
+    <line x1="4" y1="25" x2="32" y2="25" stroke="#3d1a52" stroke-width="0.6"/>
+    <ellipse cx="18" cy="18" rx="12" ry="7" fill="none" stroke="#059669" stroke-width="2" transform="rotate(-30 18 18)"/>
+    <circle cx="37" cy="10" r="5" fill="none" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="41" y1="14" x2="44" y2="17" stroke="#3d1a52" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>`,
+  speedgrid: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <rect x="4" y="12" width="11" height="10" rx="2" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.2"/>
+    <rect x="17" y="12" width="11" height="10" rx="2" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.2"/>
+    <rect x="30" y="12" width="11" height="10" rx="2" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.2"/>
+    <rect x="4" y="24" width="11" height="10" rx="2" fill="#f9a8d4" stroke="#3d1a52" stroke-width="1.2"/>
+    <rect x="17" y="24" width="11" height="10" rx="2" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.2"/>
+    <rect x="30" y="24" width="11" height="10" rx="2" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.2"/>
+    <path d="M20 2 L14 14 L20 14 L16 22 L26 8 L20 8 Z" fill="#fbbf24" stroke="#3d1a52" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>`,
+  fallingwords: `<svg class="tile-illo" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+    <rect x="4" y="2" width="13" height="10" rx="2" fill="#fed7aa" stroke="#3d1a52" stroke-width="1.5"/>
+    <rect x="16" y="10" width="13" height="10" rx="2" fill="#fdba74" stroke="#3d1a52" stroke-width="1.5"/>
+    <rect x="28" y="4" width="13" height="10" rx="2" fill="#fb923c" stroke="#3d1a52" stroke-width="1.5"/>
+    <line x1="10.5" y1="12" x2="10.5" y2="17" stroke="#3d1a52" stroke-width="1.5" stroke-linecap="round"/>
+    <polyline points="8,15 10.5,18 13,15" stroke="#3d1a52" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="22.5" y1="20" x2="22.5" y2="25" stroke="#3d1a52" stroke-width="1.5" stroke-linecap="round"/>
+    <polyline points="20,23 22.5,26 25,23" stroke="#3d1a52" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="4" y="28" width="37" height="5" rx="2" fill="#fdf8f0" stroke="#3d1a52" stroke-width="1.5"/>
+  </svg>`,
 };
 
 const ACTIVITY_ICONS = {
@@ -215,7 +371,6 @@ const ACTIVITY_ICONS = {
   allstory: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
   fallingwords: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m6 16 6 6 6-6"/><rect x="2" y="4" width="6" height="4" rx="1"/><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="16" y="5" width="6" height="4" rx="1"/></svg>`,
   wordsort: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/><path d="m17 3 3 3-3 3"/><path d="m7 21-3-3 3-3"/></svg>`,
-  fillblank: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>`,
 };
 
 function getStoryAudioHref() {
@@ -236,9 +391,9 @@ function renderNewspaperExtrasSection() {
   const sectionHeader = document.createElement("div");
   sectionHeader.className = "ne-section__header";
   sectionHeader.innerHTML = `
-    <span class="ne-badge">Newspaper</span>
-    <h2 class="ne-section__title">Newspaper Extras</h2>
-    <p class="ne-section__sub">Everything that goes with this month's printed newspaper.</p>
+    <h2 class="section-title">Inside This Issue</h2>
+    <div class="section-rule"></div>
+    <p class="section-sub">Everything that goes with this month's printed newspaper.</p>
   `;
   section.appendChild(sectionHeader);
 
@@ -253,9 +408,11 @@ function renderNewspaperExtrasSection() {
     audioCard.href = audioHref;
     audioCard.className = "ne-card ne-card--audio";
     audioCard.innerHTML = `
-      <div class="ne-card__icon">${ACTIVITY_ICONS.readaloud}</div>
-      <div class="ne-card__title">Story Audio</div>
-      <div class="ne-card__sub">Listen to this month's story</div>
+      ${RETRO_CARD_ILLOS.audio}
+      <div class="card-text">
+        <div class="card-title">Story Audio</div>
+        <div class="card-sub">Listen to this month's story</div>
+      </div>
     `;
     mainGrid.appendChild(audioCard);
   }
@@ -265,14 +422,11 @@ function renderNewspaperExtrasSection() {
     akCard.type = "button";
     akCard.className = "ne-card ne-card--keys";
     akCard.innerHTML = `
-      <div class="ne-card__icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <path d="M7 8h10M7 12h10M7 16h6"/>
-        </svg>
+      ${RETRO_CARD_ILLOS.keys}
+      <div class="card-text">
+        <div class="card-title">Newspaper Extras</div>
+        <div class="card-sub">Activity answer keys and this month's extras</div>
       </div>
-      <div class="ne-card__title">Activity Answer Keys</div>
-      <div class="ne-card__sub">Check answers for this month's newspaper activities</div>
     `;
     akCard.addEventListener("click", openActivityAnswerKeysModal);
     mainGrid.appendChild(akCard);
@@ -288,14 +442,11 @@ function renderNewspaperExtrasSection() {
   fillKahaniCard.className = "ne-card ne-card--fillkahani" + (hasFtk ? "" : " ne-card--fillkahani-soon");
   fillKahaniCard.setAttribute("aria-label", "Fill the Kahani — Fill in missing words from this month's kahani");
   fillKahaniCard.innerHTML = `
-    <div class="ne-card__icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 20h9"/>
-        <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>
-      </svg>
+    ${RETRO_CARD_ILLOS.fill}
+    <div class="card-text">
+      <div class="card-title">Fill the Kahani</div>
+      <div class="card-sub">${hasFtk ? "Fill in missing words from this month's kahani" : "Coming soon"}</div>
     </div>
-    <div class="ne-card__title">Fill the Kahani</div>
-    <div class="ne-card__sub">${hasFtk ? "Fill in missing words from this month's kahani" : "Coming soon"}</div>
   `;
 
   if (hasFtk && config.games) {
@@ -323,9 +474,11 @@ function renderNewspaperExtrasSection() {
   bankCard.id = "ne-bank-card";
   bankCard.className = "ne-card ne-card--bank";
   bankCard.innerHTML = `
-    <div class="ne-card__icon">${ACTIVITY_ICONS.allvocabcards}</div>
-    <div class="ne-card__title" id="ne-bank-title"></div>
-    <div class="ne-card__sub" id="ne-bank-sub"></div>
+    ${RETRO_CARD_ILLOS.bank}
+    <div class="card-text">
+      <div class="card-title" id="ne-bank-title"></div>
+      <div class="card-sub" id="ne-bank-sub"></div>
+    </div>
   `;
   mainGrid.appendChild(bankCard);
   section.appendChild(mainGrid);
@@ -463,11 +616,6 @@ function buildPracticeGameButtons() {
         label: "Quiz",
         href: `/qr/assets/html/quiz.html?words=${wordsParam}`,
       });
-      buttons.push({
-        id: "fillblank",
-        label: "Fill in the Blank",
-        href: `/qr/assets/html/fillblank.html?words=${wordsParam}`,
-      });
     }
 
     if (activity.id === "wordsearch") {
@@ -501,9 +649,10 @@ function renderPracticeGamesSection() {
   const sectionHeader = document.createElement("div");
   sectionHeader.className = "pg-section__header";
   sectionHeader.innerHTML = `
-    <span class="ne-badge ne-badge--games">Practice</span>
-    <h2 class="pg-section__title">Practice Games</h2>
-    <p class="pg-section__sub">Play with this month's Urdu words</p>
+    <div class="section-label-row"><span class="section-badge section-badge--games">Practice</span></div>
+    <h2 class="section-title section-title--teal">Practice Games</h2>
+    <div class="section-rule" style="background:linear-gradient(90deg,var(--teal),transparent)"></div>
+    <p class="section-sub">Play with this month's Urdu words</p>
   `;
   section.appendChild(sectionHeader);
 
@@ -515,13 +664,13 @@ function renderPracticeGamesSection() {
     link.className = `button button--${btn.id}`;
     link.href = btn.href;
 
-    const icon = ACTIVITY_ICONS[btn.id] || "";
+    const illo = RETRO_TILE_ILLOS[btn.id] || ACTIVITY_ICONS[btn.id] || "";
     const helper = HELPER_TEXT[btn.id] || "";
 
     link.innerHTML = `
-      ${icon}
-      <span class="button__label">${btn.label}</span>
-      ${helper ? `<span class="button__helper">${helper}</span>` : ""}
+      ${illo}
+      <div class="tile-name">${btn.label}</div>
+      ${helper ? `<div class="tile-hint">${helper}</div>` : ""}
     `;
 
     grid.appendChild(link);
@@ -717,6 +866,78 @@ function renderAnswerKeyCard(ak) {
     imgWrapper.appendChild(openBtn);
 
     body.appendChild(imgWrapper);
+  }
+
+  if (ak.type === "bingo" && Array.isArray(ak.squares)) {
+    const list = document.createElement("ol");
+    list.className = "ak-answers-list ak-bingo-list";
+
+    ak.squares.forEach((sq) => {
+      const item = document.createElement("li");
+      item.className = "ak-answer-item" + (sq.freeSpace ? " ak-answer-item--free" : "");
+
+      const numEl = document.createElement("div");
+      numEl.className = "ak-answer-num";
+      numEl.textContent = sq.number;
+      item.appendChild(numEl);
+
+      const answerBody = document.createElement("div");
+      answerBody.className = "ak-answer-body";
+
+      const promptEl = document.createElement("div");
+      promptEl.className = "ak-answer-prompt";
+      promptEl.textContent = sq.prompt;
+      answerBody.appendChild(promptEl);
+
+      const questionRU = sq.questionRomanUrdu || sq.phraseRomanUrdu || sq.starterRomanUrdu;
+      const questionU  = sq.questionUrdu     || sq.phraseUrdu     || sq.starterUrdu;
+
+      if (questionRU) {
+        const romanEl = document.createElement("div");
+        romanEl.className = "ak-answer-roman";
+        romanEl.textContent = questionRU;
+        answerBody.appendChild(romanEl);
+      }
+      if (questionU) {
+        const urduEl = document.createElement("div");
+        urduEl.className = "ak-answer-urdu";
+        urduEl.setAttribute("dir", "rtl");
+        urduEl.textContent = questionU;
+        answerBody.appendChild(urduEl);
+      }
+
+      // Sentence starter (shown separately when a question was shown first)
+      if ((sq.questionRomanUrdu || sq.phraseRomanUrdu) && sq.starterRomanUrdu) {
+        const starterRomanEl = document.createElement("div");
+        starterRomanEl.className = "ak-answer-roman ak-answer-starter";
+        starterRomanEl.textContent = sq.starterRomanUrdu;
+        answerBody.appendChild(starterRomanEl);
+
+        if (sq.starterUrdu) {
+          const starterUrduEl = document.createElement("div");
+          starterUrduEl.className = "ak-answer-urdu ak-answer-starter";
+          starterUrduEl.setAttribute("dir", "rtl");
+          starterUrduEl.textContent = sq.starterUrdu;
+          answerBody.appendChild(starterUrduEl);
+        }
+      }
+
+      if (Array.isArray(sq.examples) && sq.examples.length) {
+        const exList = document.createElement("ul");
+        exList.className = "ak-bingo-examples";
+        sq.examples.forEach((ex) => {
+          const exItem = document.createElement("li");
+          exItem.textContent = ex;
+          exList.appendChild(exItem);
+        });
+        answerBody.appendChild(exList);
+      }
+
+      item.appendChild(answerBody);
+      list.appendChild(item);
+    });
+
+    body.appendChild(list);
   }
 
   // Interactive version of a newspaper activity (e.g. the Urdu Mad Lib)

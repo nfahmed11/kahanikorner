@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const difficultyLabel = document.getElementById("difficulty-label");
 
   const cardFlipSound = gameSound("/qr/assets/audio/cardflip.mp3");
-  const correctSound = gameSound("/qr/assets/audio/success.wav");
+  const correctSound = gameSound("/qr/assets/audio/success.mp3");
 
   const btn = document.getElementById("settings-btn");
   const pop = document.getElementById("settings-popover");

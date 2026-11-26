@@ -1,6 +1,5 @@
 /* =====================================================================
    THE KAHANI TIMES — AUDIO NEWSLETTER
-   Colorful vintage newspaper style
 ===================================================================== */
 
 :root {
@@ -14,9 +13,8 @@
   --border:    #c8bc9f;
   --mustard:   #c9971a;
   --coral:     #b85540;
-  --sage:      #5e8f64;
-  --teal:      #3580a0;
   --tan:       #c4a882;
+  --player-h:  72px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -24,14 +22,14 @@
 body {
   font-family: var(--qr-font-body);
   background-color: var(--bg);
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(0,0,0,.06) 1px, transparent 1px);
   background-size: 20px 20px;
   margin: 0;
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 2rem 1rem 170px;
+  padding: 2rem 1rem calc(var(--player-h) + 2rem);
 }
 
 /* =====================================================================
@@ -42,14 +40,14 @@ main {
   max-width: var(--qr-page-max);
   background: var(--cream);
   border: 2px solid var(--ink);
-  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.18), 0 20px 50px rgba(0, 0, 0, 0.14);
+  box-shadow: 5px 5px 0 rgba(0,0,0,.18), 0 20px 50px rgba(0,0,0,.14);
   overflow: hidden;
 }
 
 /* =====================================================================
-   MASTHEAD
+   MASTHEAD BAR
 ===================================================================== */
-.masthead-eyebrow {
+.masthead-bar {
   background: var(--ink);
   color: var(--cream);
   text-align: center;
@@ -57,21 +55,44 @@ main {
   font-size: 0.6rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  padding: 0.45rem 1rem;
+  padding: 0.5rem 1rem;
 }
 
-.masthead-body {
-  padding: 1.5rem 1.75rem 1.25rem;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
+/* =====================================================================
+   HERO — two-column on tablet+, stacked on mobile
+===================================================================== */
+.hero {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem 1.6rem;
+  align-items: flex-start;
 }
 
-.masthead-kicker {
+/* Left column grows to fill available space */
+.hero-left {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.issue-line {
   font-size: 0.67rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin: 0 0 0.55rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.story-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
+  font-weight: 700;
+  margin: 0.4rem 0 0;
 }
 
 h1 {
@@ -79,401 +100,346 @@ h1 {
   font-size: var(--qr-text-title);
   font-weight: 700;
   color: var(--ink);
-  margin: 0 0 0.35rem;
-  letter-spacing: 0.03em;
+  margin: 0.1rem 0 0.25rem;
+  letter-spacing: 0.02em;
   line-height: 1.1;
 }
 
-.masthead-rule {
-  width: 70%;
-  margin: 0.5rem auto 0.7rem;
+.story-teaser {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin: 0 0 0.5rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Play row */
+.play-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.play-story-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--coral);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--qr-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+  white-space: nowrap;
+}
+
+.play-story-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.play-story-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.play-story-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Show pause icon when playing, play icon otherwise */
+.btn-icon-pause { display: none; }
+.play-story-btn.is-playing .btn-icon-play  { display: none; }
+.play-story-btn.is-playing .btn-icon-pause { display: block; }
+
+.story-duration {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Right column — book cover */
+.hero-right {
+  flex: 0 0 44%;
+  max-width: 44%;
+}
+
+.book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink-mid);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.18);
+  object-fit: contain;
+}
+
+.hero-right.no-cover { display: none; }
+
+/* =====================================================================
+   EXTRA RECORDINGS
+===================================================================== */
+.more-section.hidden { display: none; }
+
+.more-rule {
   border: none;
   border-top: 3px double var(--ink);
+  margin: 0;
 }
 
-.subtitle {
+/* Each feature block */
+.more-row {
+  padding: 1.1rem 1.75rem 1.25rem;
+}
+
+.more-row--ruled {
+  border-top: 1px solid var(--border);
+}
+
+.more-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.more-title {
+  font-family: var(--qr-font-display);
+  font-weight: 700;
+  font-size: var(--qr-text-title);
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+.more-desc {
+  font-size: 0.9rem;
   color: var(--ink-light);
-  font-size: var(--qr-text-subtitle);
-  margin: 0 0 1rem;
-  letter-spacing: 0.03em;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0 0 0.6rem;
 }
 
-.masthead-chips {
+/* Play button row (button + duration) */
+.more-play-row {
   display: flex;
-  justify-content: center;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
-.meta-chip {
-  display: inline-block;
-  font-size: 0.65rem;
-  padding: 0.18rem 0.5rem;
-  border: 1.5px solid var(--ink-mid);
-  color: var(--ink-mid);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  background: var(--parchment);
-  border-radius: 2px;
+/* Duration beside button */
+.more-dur {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
 /* =====================================================================
-   HOW TO LISTEN
+   STICKY AUDIO PLAYER
 ===================================================================== */
-.how-to-box {
-  margin: 1rem 1.75rem;
-  padding: 0.65rem 0.9rem;
-  background: var(--parchment);
-  border: 1px dashed var(--tan);
-  border-radius: 3px;
-  font-size: var(--qr-text-helper);
-}
-
-.how-to-title {
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-light);
-  margin: 0 0 0.3rem;
-}
-
-.how-to-list {
-  margin: 0;
-  padding-left: 1.15rem;
-  color: var(--ink-light);
-  line-height: 1.85;
-}
-
-/* =====================================================================
-   PAGE TABS
-===================================================================== */
-.page-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.9rem 1.75rem;
-  border-top: 1px solid var(--border);
-  border-bottom: 2px solid var(--ink);
-  background: var(--parchment);
-}
-
-.page-tab {
-  border: 2px solid var(--ink);
-  background: var(--cream);
-  color: var(--ink);
-  padding: 0.35rem 1.1rem;
-  border-radius: 4px;
-  font-family: var(--qr-font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  box-shadow: 2px 2px 0 var(--ink);
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.page-tab:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.page-tab:active {
-  transform: translate(1px, 1px);
-  box-shadow: none;
-}
-
-.page-tab.active {
-  background: var(--mustard);
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-/* =====================================================================
-   PAGE CONTENT AREA
-===================================================================== */
-.page-wrapper {
-  padding: 0;
-}
-
-.newsletter-page {
-  display: none;
-  padding: 1.25rem 1.75rem 1.6rem;
-}
-
-.newsletter-page.active {
-  display: block;
-}
-
-/* Page Heading */
-.page-heading {
-  margin-bottom: 1.1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.page-label {
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  font-weight: 700;
-  margin-bottom: 0.2rem;
-}
-
-.page-heading h2 {
-  font-family: var(--qr-font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0.1rem 0 0.45rem;
-  color: var(--ink);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.page-tag {
-  display: inline-block;
-  font-size: 0.63rem;
-  padding: 0.14rem 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  color: var(--cream);
-  border-radius: 2px;
-}
-
-.page-tag.story  { background: var(--coral); }
-.page-tag.advice { background: var(--teal); }
-.page-tag.vocab  { background: var(--sage); }
-.page-tag.letter { background: var(--mustard); color: var(--ink); }
-
-/* =====================================================================
-   AUDIO CARDS
-===================================================================== */
-.section-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0.9rem;
-}
-
-.section-button {
-  width: 100%;
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  padding: 0;
-  text-align: left;
-  background: var(--cream);
-  cursor: pointer;
-  display: flex;
-  align-items: stretch;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
-  transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.13s ease;
-  font-family: inherit;
-}
-
-.section-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.07);
-  border-color: var(--ink-mid);
-}
-
-.section-button:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-}
-
-/* Colored left bar */
-.card-accent-bar {
-  display: block;
-  width: 6px;
-  flex-shrink: 0;
-}
-
-.section-button.accent-coral   .card-accent-bar { background: var(--coral); }
-.section-button.accent-teal    .card-accent-bar { background: var(--teal); }
-.section-button.accent-sage    .card-accent-bar { background: var(--sage); }
-.section-button.accent-mustard .card-accent-bar { background: var(--mustard); }
-
-/* Speaker icon */
-.section-button .icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 0.65rem;
-  flex-shrink: 0;
-  color: var(--ink-muted);
-}
-
-.section-button.accent-coral   .icon { color: var(--coral); }
-.section-button.accent-teal    .icon { color: var(--teal); }
-.section-button.accent-sage    .icon { color: var(--sage); }
-.section-button.accent-mustard .icon { color: var(--mustard); }
-
-/* Card text */
-.card-body {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem 1rem 1rem 0;
-  gap: 0.15rem;
-  flex: 1;
-  min-width: 0;
-}
-
-.label-main {
-  font-family: var(--qr-font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--ink);
-  line-height: 1.2;
-}
-
-.label-sub {
-  font-size: var(--qr-text-helper);
-  color: var(--ink-muted);
-  line-height: 1.3;
-}
-
-.card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.card-badge {
-  font-size: 0.59rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 0.12rem 0.42rem;
-  border-radius: 2px;
-  font-weight: 700;
-  color: var(--cream);
-  white-space: nowrap;
-}
-
-.section-button.accent-coral   .card-badge { background: var(--coral); }
-.section-button.accent-teal    .card-badge { background: var(--teal); }
-.section-button.accent-sage    .card-badge { background: var(--sage); }
-.section-button.accent-mustard .card-badge { background: var(--mustard); color: var(--ink); }
-
-.tap-hint {
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-  font-style: italic;
-}
-
-/* =====================================================================
-   AUDIO PLAYER BAR
-===================================================================== */
-.audio-player-bar {
+.player-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 9999;
   background: var(--cream);
-  border-top: 3px solid var(--mustard);
-  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.16);
-  padding: 0.65rem 1rem 1rem;
-  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--ink);
+  box-shadow: 0 -4px 24px rgba(0,0,0,.14);
+  padding: 0.6rem 1rem;
+  padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
 }
 
-.audio-inner {
+.player-bar.hidden { display: none; }
+
+.player-inner {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.6rem;
   max-width: var(--qr-page-max);
   margin: 0 auto;
 }
 
-.player-info {
+.player-skip-btn {
+  flex-shrink: 0;
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 0;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: var(--ink-mid);
+  padding: 0;
+  transition: border-color .15s;
 }
 
-.now-playing-badge {
+.player-skip-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+.skip-num {
   font-family: var(--qr-font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--mustard);
+  font-size: 0.55rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1;
+  margin-top: -2px;
 }
 
-.now-playing {
-  font-size: 0.82rem;
-  color: var(--ink-light);
+.player-play-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+  padding: 0;
 }
 
-.now-playing strong {
+.player-play-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.player-play-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.player-play-btn .icon-pause { display: none; }
+.player-play-btn.is-playing .icon-play  { display: none; }
+.player-play-btn.is-playing .icon-pause { display: block; }
+
+.player-info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.player-title {
+  font-family: var(--qr-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
 }
 
-audio {
+.player-seek {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  max-width: 560px;
-  display: block;
-  margin: 0 auto;
+  height: 5px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--mustard) var(--pct, 0%),
+    var(--border) var(--pct, 0%)
+  );
+}
+
+.player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mustard);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.player-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mustard);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  border: none;
+}
+
+.player-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+  line-height: 1;
 }
 
 /* =====================================================================
    RESPONSIVE
 ===================================================================== */
-@media (min-width: 640px) {
-  .audio-inner {
-    flex-direction: row;
-    justify-content: center;
-    gap: 1.25rem;
-  }
 
-  .player-info {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.1rem;
-    flex-shrink: 0;
-    min-width: 150px;
-  }
-}
-
-@media (max-width: 520px) {
+/* Narrow — stack the hero vertically */
+@media (max-width: 540px) {
   body {
-    padding: 0.75rem 0.5rem 170px;
+    padding: 0.75rem 0.5rem calc(var(--player-h) + 1.5rem);
   }
 
-  .masthead-body {
-    padding: 1.1rem 1.1rem 1rem;
+  .hero {
+    flex-direction: column;
+    padding: 1.1rem 1.1rem 0;
+    gap: 0;
   }
 
-  .how-to-box {
-    margin: 0.75rem 1.1rem;
+  .hero-left {
+    order: 1;
+    width: 100%;
   }
 
-  .page-nav {
-    padding: 0.75rem 1.1rem;
-    gap: 0.4rem;
+  /* On mobile, cover comes after the play button */
+  .hero-right {
+    order: 2;
+    max-width: 100%;
+    flex: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0 1.25rem;
   }
 
-  .page-tab {
-    padding: 0.3rem 0.8rem;
-    font-size: 0.72rem;
+  .book-cover {
+    width: min(260px, 100%);
   }
 
-  .newsletter-page {
-    padding: 1rem 1.1rem 1.25rem;
+  h1 { font-size: clamp(1.5rem, 7.5vw, 2rem); }
+
+  .play-story-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.84rem;
   }
 
-  .section-grid {
-    grid-template-columns: 1fr;
-  }
 }

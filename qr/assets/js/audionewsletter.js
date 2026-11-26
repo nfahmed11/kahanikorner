@@ -1,154 +1,364 @@
-// Renders the shared audio newsletter template from window.AUDIONEWSLETTER_ISSUES
-// (see audionewsletter-data.js), keyed by the ?issue=<slug> query param, then wires
-// up page tabs + the audio player.
+// Shared audio newsletter template — all issues via ?issue=<slug> or legacy data.
 
-const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>`;
+// ── Helpers ───────────────────────────────────────────────────────────
+function formatTime(secs) {
+  if (!secs || !isFinite(secs)) return "";
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60);
+  return `${m}:${s.toString().padStart(2, "0")}`;
+}
 
-const ACCENT_BY_POSITION = ["accent-coral", "accent-teal", "accent-sage", "accent-mustard"];
-const BADGE_BY_TAG_CLASS = {
-  story: "Main Story",
-  advice: "Advice",
-  vocab: "Vocabulary",
-  letter: "Closing Notes",
+function padNum(n) {
+  return String(n).padStart(2, "0");
+}
+
+function deriveCoverFromAudioBase(audioBase) {
+  return (audioBase || "").replace(/\/assets\/audio\/?$/, "/assets/images/bookcover.webp");
+}
+
+// ── Descriptions ──────────────────────────────────────────────────────
+// Generic sub-labels that shouldn't be shown as descriptions
+const GENERIC_SUBS = new Set([
+  "this month's story", "word of the day", "word of the day — pardes",
+  "main story", "helpful advice from dada", "get some advice from dada",
+]);
+
+const FALLBACKS = {
+  askdada: "Hear Dada's take on this month's question about life.",
+  word:    "Take a closer look at this month's Urdu word and what it means.",
 };
 
+function getRecordingDesc(section) {
+  const sub = (section.sub || "").trim();
+  if (sub && !GENERIC_SUBS.has(sub.toLowerCase())) return sub;
+
+  const audio = (section.audio || "").toLowerCase();
+  const title = (section.title || "").toLowerCase();
+
+  if (audio.includes("askdada") || title.includes("dada se")) return FALLBACKS.askdada;
+  if (audio.includes("word") || title.includes("lafz"))         return FALLBACKS.word;
+
+  return null;
+}
+
+// Label shown above each feature type
+const LABEL_BY_TAGCLASS = {
+  vocab:  "Word of the Day",
+  advice: "Ask Dada",
+  letter: "Letter from Dada Jee",
+};
+
+function featureLabel(page) {
+  return LABEL_BY_TAGCLASS[page.tagClass] || page.tag || "";
+}
+
+// Button label — capped to avoid overlong buttons
+function playLabel(title) {
+  const full = `Play ${title}`;
+  return full.length <= 24 ? full : "Play audio";
+}
+
+// Reuse the hero SVG icons inside more-row buttons
+const BTN_PLAY_SVG  = `<svg class="btn-icon-play"  viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+const BTN_PAUSE_SVG = `<svg class="btn-icon-pause" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+
+// ── State ─────────────────────────────────────────────────────────────
+let audioEl     = null;
+let isPlaying   = false;
+let currentSrc  = null; // absolute URL of the loaded track
+let storyRelSrc = null; // relative path for the main story (to pass to audioEl.src)
+let storyAbsSrc = null; // absolute URL of the main story (for comparison)
+
+// ── Render ────────────────────────────────────────────────────────────
 function renderIssue(issue) {
   document.getElementById("docTitle").textContent = `${issue.title} — Audio Newsletter`;
   document.getElementById("storyTitle").textContent = issue.title;
-  document.getElementById("mastheadKicker").textContent = `Audio Newsletter · ${issue.monthYear}`;
+  document.getElementById("issueLine").textContent =
+    `${issue.monthYear} · Vol. ${padNum(issue.vol)} · No. ${padNum(issue.no)}`;
 
-  const volNo = `Vol. ${String(issue.vol).padStart(2, "0")} · No. ${String(issue.no).padStart(2, "0")}`;
-  document.getElementById("mastheadChips").innerHTML = `
-    <span class="meta-chip">🎙 Audio Edition</span>
-    <span class="meta-chip">${issue.monthYear}</span>
-    <span class="meta-chip">${volNo}</span>
-  `;
+  // Teaser text
+  document.getElementById("storyTeaser").textContent =
+    issue.teaser || "Listen to this month's story and follow along in your newspaper.";
 
-  const pageNav = document.getElementById("pageNav");
-  const pageWrapper = document.getElementById("pageWrapper");
+  // Cover
+  const coverUrl = issue.coverImage || deriveCoverFromAudioBase(issue.audioBase);
+  const coverImg = document.getElementById("bookCover");
+  if (coverUrl) {
+    coverImg.src = coverUrl;
+    coverImg.alt = issue.title;
+    coverImg.onerror = () => document.getElementById("heroRight").classList.add("no-cover");
+  } else {
+    document.getElementById("heroRight").classList.add("no-cover");
+  }
 
-  pageNav.innerHTML = issue.pages
-    .map((page, i) => {
-      const tabLabel = page.sections[0].audio.replace(/\.[^.]+$/, "").toUpperCase();
-      return `<button class="page-tab${i === 0 ? " active" : ""}" data-page="${i + 1}" type="button">${tabLabel}</button>`;
-    })
-    .join("");
+  // Story audio (first page, first section)
+  const storySrc = (() => {
+    const a = issue.pages[0]?.sections?.[0]?.audio;
+    return a ? (issue.audioBase + a).replace(/\/+/g, "/") : null;
+  })();
 
-  pageWrapper.innerHTML = issue.pages
-    .map((page, i) => {
-      const pageNum = i + 1;
-      const accent = ACCENT_BY_POSITION[i];
-      const badge = BADGE_BY_TAG_CLASS[page.tagClass];
+  if (!storySrc) {
+    document.getElementById("playStoryBtn").disabled = true;
+  } else {
+    storyRelSrc = storySrc;
+    storyAbsSrc = new URL(storySrc, window.location.href).href;
+    prefetchDuration(storySrc, (dur) => {
+      document.getElementById("storyDuration").textContent = dur;
+    });
+  }
 
-      const sections = page.sections
-        .map(
-          (section) => `
-            <button
-              class="section-button ${accent}"
-              type="button"
-              data-audio="${issue.audioBase}${section.audio}"
-              data-title="${section.title}">
-              <span class="card-accent-bar"></span>
-              <span class="icon">${ICON_SVG}</span>
-              <span class="card-body">
-                <span class="label-main">${section.title}</span>
-                <span class="label-sub">${section.sub}</span>
-                <span class="card-meta">
-                  <span class="card-badge">${badge}</span>
-                  <span class="tap-hint">Tap to listen →</span>
-                </span>
-              </span>
-            </button>`
-        )
-        .join("");
-
-      return `
-        <section class="newsletter-page${pageNum === 1 ? " active" : ""}" data-page="${pageNum}">
-          <div class="page-heading">
-            <h2>${page.heading}</h2>
-            <div class="page-tag ${page.tagClass}">${page.tag}</div>
-          </div>
-          <div class="section-grid">${sections}</div>
-        </section>`;
-    })
-    .join("");
+  // "More to listen to" — pages after the first
+  const extraPages = issue.pages.slice(1);
+  if (extraPages.length > 0) {
+    renderMoreSection(extraPages, issue.audioBase);
+  }
 }
 
+function prefetchDuration(src, callback) {
+  const tmp = new Audio();
+  tmp.preload = "metadata";
+  tmp.src = src;
+  tmp.addEventListener("loadedmetadata", () => {
+    if (isFinite(tmp.duration)) callback(formatTime(tmp.duration));
+    tmp.src = "";
+  }, { once: true });
+}
+
+function renderMoreSection(extraPages, audioBase) {
+  const moreSection = document.getElementById("moreSection");
+  const moreList    = document.getElementById("moreList");
+
+  const rows = extraPages.flatMap((page, pageIdx) =>
+    page.sections.map((section, secIdx) => {
+      const src    = (audioBase + section.audio).replace(/\/+/g, "/");
+      const esc    = (s) => s.replace(/"/g, "&quot;");
+      const label  = featureLabel(page);
+      const desc   = section.description || getRecordingDesc(section);
+      const btnLbl = playLabel(section.title);
+      const isFirst = pageIdx === 0 && secIdx === 0;
+
+      return `<div class="more-row${isFirst ? "" : " more-row--ruled"}"
+          data-audio="${esc(src)}"
+          data-title="${esc(section.title)}">
+        ${label ? `<p class="more-label">${label}</p>` : ""}
+        <p class="more-title">${section.title}</p>
+        ${desc ? `<p class="more-desc">${desc}</p>` : ""}
+        <div class="more-play-row">
+          <button class="play-story-btn more-play-btn" type="button"
+            data-audio="${esc(src)}"
+            data-title="${esc(section.title)}"
+            aria-label="${esc(btnLbl)}">
+            ${BTN_PLAY_SVG}${BTN_PAUSE_SVG}
+            <span class="btn-label">${btnLbl}</span>
+          </button>
+          <span class="more-dur" data-src="${esc(src)}"></span>
+        </div>
+      </div>`;
+    })
+  ).join("");
+
+  moreList.innerHTML = rows;
+  moreSection.classList.remove("hidden");
+
+  // Fetch durations asynchronously
+  moreList.querySelectorAll(".more-dur[data-src]").forEach((el) => {
+    prefetchDuration(el.dataset.src, (dur) => { el.textContent = dur; });
+  });
+}
+
+// ── Play state ────────────────────────────────────────────────────────
+function showPlayer() {
+  const bar = document.getElementById("playerBar");
+  bar.classList.remove("hidden");
+  bar.removeAttribute("aria-hidden");
+}
+
+function updateAllButtons() {
+  const storyBtn  = document.getElementById("playStoryBtn");
+  const playerBtn = document.getElementById("playerPlay");
+
+  const storyActive = storyAbsSrc && currentSrc === storyAbsSrc;
+
+  // Hero button icon + label
+  storyBtn.classList.toggle("is-playing", storyActive && isPlaying);
+  const label = storyBtn.querySelector(".btn-label");
+  if (label) {
+    if (storyActive && isPlaying)      label.textContent = "Pause story";
+    else if (storyActive && !isPlaying && currentSrc === storyAbsSrc) label.textContent = "Resume story";
+    else                               label.textContent = "Play story";
+  }
+
+  // Sticky player button
+  playerBtn.classList.toggle("is-playing", isPlaying);
+
+  // More-row buttons
+  document.querySelectorAll(".more-play-btn").forEach((btn) => {
+    const abs    = new URL(btn.dataset.audio, window.location.href).href;
+    const isCurr = abs === currentSrc;
+    const active = isCurr && isPlaying;
+    btn.classList.toggle("is-playing", active);
+    const lbl = btn.querySelector(".btn-label");
+    if (lbl) {
+      const base = playLabel(btn.dataset.title);
+      if (active)              lbl.textContent = base.replace(/^Play/, "Pause");
+      else if (isCurr)         lbl.textContent = base.replace(/^Play/, "Resume");
+      else                     lbl.textContent = base;
+    }
+    btn.setAttribute("aria-label", btn.querySelector(".btn-label")?.textContent || btn.dataset.title);
+  });
+}
+
+// ── Interactions ──────────────────────────────────────────────────────
 function initInteractions() {
-  const pageTabs = document.querySelectorAll(".page-tab");
-  const pages = document.querySelectorAll(".newsletter-page");
+  audioEl = document.getElementById("audioEl");
 
-  const audioPlayer = document.getElementById("audioPlayer");
-  const nowPlaying = document.getElementById("nowPlaying");
-  const sectionButtons = document.querySelectorAll(".section-button");
+  const heroBtn     = document.getElementById("playStoryBtn");
+  const playerPlay  = document.getElementById("playerPlay");
+  const playerSkip  = document.getElementById("playerSkip");
+  const playerSeek  = document.getElementById("playerSeek");
+  const playerTitle = document.getElementById("playerTitle");
+  const playerTotal = document.getElementById("playerTotal");
 
-  pageTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const targetPage = tab.dataset.page;
+  function playSrc(src, title) {
+    const absUrl = new URL(src, window.location.href).href;
+    if (audioEl.src !== absUrl) {
+      audioEl.src = src;
+      currentSrc  = absUrl;
+      playerTitle.textContent = title;
+      playerTotal.textContent = "";
+      playerSeek.value = 0;
+      playerSeek.style.setProperty("--pct", "0%");
+      document.getElementById("playerElapsed").textContent = "0:00";
+    }
+    audioEl.play().catch(() => {});
+    showPlayer();
+  }
 
-      pageTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-
-      pages.forEach((page) => {
-        page.classList.toggle("active", page.dataset.page === targetPage);
-      });
-    });
+  // Hero play button
+  heroBtn.addEventListener("click", () => {
+    if (!storyRelSrc || heroBtn.disabled) return;
+    if (currentSrc === storyAbsSrc) {
+      isPlaying ? audioEl.pause() : audioEl.play().catch(() => {});
+    } else {
+      playSrc(storyRelSrc, document.getElementById("storyTitle").textContent);
+    }
   });
 
-  sectionButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const src = btn.dataset.audio;
-      const title = btn.dataset.title || btn.innerText.trim();
-      if (!src) return;
+  // More-row buttons (delegated)
+  document.getElementById("moreList")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".more-play-btn");
+    if (!btn) return;
+    const src   = btn.dataset.audio;
+    const title = btn.dataset.title;
+    const abs   = new URL(src, window.location.href).href;
+    if (currentSrc === abs) {
+      isPlaying ? audioEl.pause() : audioEl.play().catch(() => {});
+    } else {
+      playSrc(src, title);
+    }
+  });
 
-      const nextUrl = new URL(src, window.location.href).href;
+  // Sticky player play/pause
+  playerPlay.addEventListener("click", () => {
+    isPlaying ? audioEl.pause() : audioEl.play().catch(() => {});
+  });
 
-      if (audioPlayer.src !== nextUrl) {
-        audioPlayer.src = nextUrl;
-      }
+  // Skip back 15s
+  playerSkip.addEventListener("click", () => {
+    audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15);
+  });
 
-      audioPlayer.play().catch(() => {
-        // autoplay might be blocked; user can press play
-      });
+  // Audio events
+  audioEl.addEventListener("play", () => {
+    isPlaying = true;
+    updateAllButtons();
+    showPlayer();
+  });
 
-      nowPlaying.innerHTML = `<strong>${title}</strong>`;
-    });
+  audioEl.addEventListener("pause", () => {
+    isPlaying = false;
+    updateAllButtons();
+  });
+
+  audioEl.addEventListener("ended", () => {
+    isPlaying = false;
+    updateAllButtons();
+  });
+
+  audioEl.addEventListener("timeupdate", () => {
+    if (!audioEl.duration) return;
+    const pct = (audioEl.currentTime / audioEl.duration) * 100;
+    playerSeek.value = pct;
+    playerSeek.style.setProperty("--pct", pct + "%");
+    document.getElementById("playerElapsed").textContent = formatTime(audioEl.currentTime);
+  });
+
+  audioEl.addEventListener("loadedmetadata", () => {
+    const dur = formatTime(audioEl.duration);
+    playerTotal.textContent = dur;
+    // Also update hero duration if this is the story
+    if (storyAbsSrc && audioEl.src === storyAbsSrc) {
+      document.getElementById("storyDuration").textContent = dur;
+    }
+  });
+
+  // Seek bar
+  playerSeek.addEventListener("input", () => {
+    playerSeek.style.setProperty("--pct", playerSeek.value + "%");
+    if (audioEl.duration) {
+      audioEl.currentTime = (playerSeek.value / 100) * audioEl.duration;
+    }
+  });
+}
+
+// ── Data loading ──────────────────────────────────────────────────────
+function loadFromIssueConfig() {
+  return window.KKIssue.loadGame("audioNewsletter").then(({ issue, config, game, baseUrl }) => {
+    const audioBase = new URL(game.audioBase || "./assets/audio/", baseUrl).pathname;
+    const coverImage = issue.coverImage
+      ? new URL(issue.coverImage, baseUrl).pathname
+      : null;
+    return {
+      title:      game.title || issue.title,
+      monthYear:  issue.monthYear,
+      vol:        issue.vol,
+      no:         issue.no,
+      teaser:     issue.teaser || null,
+      audioBase,
+      coverImage,
+      pages:      game.pages || [],
+    };
   });
 }
 
 function showUnavailable() {
   document.getElementById("storyTitle").textContent = "Coming Soon!";
-  document.querySelector(".subtitle").textContent = "This issue's audio hasn't been added yet. Check back soon!";
+  document.getElementById("issueLine").textContent = "";
+  document.getElementById("storyTeaser").textContent = "This issue's audio hasn't been added yet. Check back soon!";
+  document.getElementById("playStoryBtn").disabled = true;
 }
 
-// Issues from Oct 2026 on: games.audioNewsletter in the monthly index.html.
-// audioBase may be relative to the issue folder (e.g. "./assets/audio/").
-function loadFromIssueConfig() {
-  return window.KKIssue.loadGame("audioNewsletter").then(({ issue, game, baseUrl }) => ({
-    title: game.title || issue.title,
-    monthYear: issue.monthYear,
-    vol: issue.vol,
-    no: issue.no,
-    audioBase: new URL(game.audioBase || "./assets/audio/", baseUrl).pathname,
-    pages: game.pages || [],
-  }));
-}
-
+// ── Boot ──────────────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", () => {
-  // Only the shared template has these containers (thekahanitimes.html reuses this
-  // script with its own static markup and no issue data)
-  if (!document.getElementById("pageWrapper")) return;
+  if (!document.getElementById("moreSection")) return;
 
-  const slug = new URL(window.location.href).searchParams.get("issue");
+  const slug         = new URLSearchParams(window.location.search).get("issue");
   const legacyIssues = window.AUDIONEWSLETTER_ISSUES || {};
+  const legacyIssue  = slug
+    ? legacyIssues[slug]
+    : legacyIssues[Object.keys(legacyIssues).pop()];
 
-  // LEGACY: issues up to Sept 2026 (and links with no ?issue=) use audionewsletter-data.js
-  const legacyIssue = slug ? legacyIssues[slug] : legacyIssues[Object.keys(legacyIssues).pop()];
-  const loading = legacyIssue ? Promise.resolve(legacyIssue) : loadFromIssueConfig();
+  const loading = legacyIssue
+    ? Promise.resolve({
+        ...legacyIssue,
+        coverImage: legacyIssue.coverImage || deriveCoverFromAudioBase(legacyIssue.audioBase),
+        teaser:     legacyIssue.teaser || null,
+      })
+    : loadFromIssueConfig();
 
   loading.then(
     (issue) => {
-      if (!issue.pages.length) {
+      if (!issue.pages || !issue.pages.length) {
         showUnavailable();
         return;
       }

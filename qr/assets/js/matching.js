@@ -64,8 +64,8 @@ function imageLoads(src) {
 // --------------------
 // Audio
 // --------------------
-const correctSound = gameSound("/qr/assets/audio/success.wav");
-const incorrectSound = gameSound("/qr/assets/audio/incorrect.wav");
+const correctSound = gameSound("/qr/assets/audio/success.mp3");
+const incorrectSound = gameSound("/qr/assets/audio/incorrect.mp3");
 
 // --------------------
 // Build deck (only cards with working images)

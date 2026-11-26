@@ -71,8 +71,8 @@ function imageLoads(src) {
 
 // ---------- Audio ----------
 const sounds = {
-  correct: gameSound("/qr/assets/audio/success.wav"),
-  wrong: gameSound("/qr/assets/audio/incorrect.wav"),
+  correct: gameSound("/qr/assets/audio/success.mp3"),
+  wrong: gameSound("/qr/assets/audio/incorrect.mp3"),
 };
 
 function playSound(name) {

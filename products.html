@@ -836,12 +836,17 @@
       .checkout-btn {
         width: 100%;
         padding: 1.25rem;
-        background: var(--granite);
+        background: var(--deep-teal);
         color: var(--warm-white);
         border: none;
         border-radius: var(--radius-pill);
         font-size: 1.125rem;
         font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        cursor: pointer;
         transition:
           transform 0.2s,
           box-shadow 0.2s;
@@ -849,8 +854,13 @@
       }
 
       .checkout-btn:hover {
-        box-shadow: 0 2px 0 0 var(--color-teal-dark);
-        transform: translateY(2px);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 0 0 var(--color-teal-dark);
+      }
+
+      .checkout-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 0 0 0 var(--color-teal-dark);
       }
 
       .empty-cart-msg {
@@ -1584,6 +1594,11 @@
         box-shadow: 0 4px 0 var(--color-teal-dark);
       }
 
+      .add-to-cart-btn--full {
+        width: 100%;
+        flex: none;
+      }
+
       .buy-now-btn {
         flex: 1;
         padding: 0.9rem 0.5rem;
@@ -2280,9 +2295,6 @@
                   id="detail-add-to-cart-btn"
                   class="add-to-cart-btn large-btn">
                   <i class="fa-solid fa-cart-plus"></i> Add to Cart
-                </button>
-                <button id="detail-buy-now-btn" class="buy-now-btn large-btn">
-                  Buy Now
                 </button>
               </div>
               <div class="detail-description-box">
@@ -3055,29 +3067,21 @@
           ? `<p class="kk-price">${priceText}</p>`
           : `<p class="kk-price kk-price--muted">Email to order</p>`;
 
-        const cartSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>`;
-        const boltSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+        const cartDownSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.68 12.39A2 2 0 008.68 16h7.64a2 2 0 001.96-1.61L20 7H5"/><line x1="12" y1="2" x2="12" y2="10"/><polyline points="9 7 12 10 15 7"/></svg>`;
 
-        // Type A (navigation): one full-width CTA. Type B (direct purchase): Add + Buy Now.
+        // Single add-to-cart button, full width.
         const actionButtons = product.pageUrl
           ? `<button class="kk-cta"
                onclick="event.stopPropagation(); window.location.href='${product.pageUrl}';">
                ${product.ctaLabel} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
              </button>`
           : product.checkoutUrl
-            ? `<button class="add-to-cart-btn"
+            ? `<button class="add-to-cart-btn add-to-cart-btn--full"
                   onclick="event.stopPropagation(); addToCartWithFeedback(this, '${product.id}')">
-                  ${cartSvg}<span class="btn-label">Add</span>
-                </button>
-                <button class="buy-now-btn"
-                  onclick="event.stopPropagation(); window.buyProductNow('${product.id}');">
-                  ${boltSvg}<span class="btn-label">Buy Now</span>
+                  ${cartDownSvg}<span class="btn-label">Add to Cart</span>
                 </button>`
-            : `<button class="add-to-cart-btn" disabled onclick="event.stopPropagation()">
-                 ${cartSvg}<span class="btn-label">Add</span>
-               </button>
-               <button class="buy-now-btn" disabled onclick="event.stopPropagation()">
-                 ${boltSvg}<span class="btn-label">Buy Now</span>
+            : `<button class="add-to-cart-btn add-to-cart-btn--full" disabled onclick="event.stopPropagation()">
+                 ${cartDownSvg}<span class="btn-label">Add to Cart</span>
                </button>`;
 
         const soonBadge = product.comingSoon

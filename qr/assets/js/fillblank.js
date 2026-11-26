@@ -65,11 +65,11 @@ const SFX = (() => {
     play(name) {
       try {
         if (name === "correct") {
-          correct = correct || new Audio("/qr/assets/audio/success.wav");
+          correct = correct || new Audio("/qr/assets/audio/success.mp3");
           correct.currentTime = 0;
           correct.play().catch(() => {});
         } else if (name === "incorrect") {
-          incorrect = incorrect || new Audio("/qr/assets/audio/incorrect.wav");
+          incorrect = incorrect || new Audio("/qr/assets/audio/incorrect.mp3");
           incorrect.currentTime = 0;
           incorrect.play().catch(() => {});
         }

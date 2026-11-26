@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Microsoft Analytics tag to track analytics -->
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "tp6dow982y");
+    </script>
+
+    <!-- Google tag -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-N97Z02BGG4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-N97Z02BGG4");
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">Kahani Korner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&family=Authentic+Sans:wght@400;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="/qr/assets/css/index.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="https://kahanikorner.com/">
+        <img
+          src="/assets/images/homepage/logo.png"
+          alt="Kahani Korner Logo"
+          class="logo" />
+      </a>
+    </header>
+
+    <h1 id="story-title"></h1>
+
+    <div class="container">
+      <div id="book-cover" class="book-placeholder"></div>
+
+      <div class="level-picker" id="level-picker"></div>
+
+      <div class="button-container" id="button-container"></div>
+    </div>
+
+    <!--
+      ┌──────────────────────────────────────────────────────────────────────┐
+      │  ISSUE CONFIG — the single source of truth for this newspaper issue. │
+      │  Every QR game for this issue reads from this block.                 │
+      │  Must be valid JSON: no comments, no trailing commas.                │
+      │  New month: copy this folder, then edit only this block.            │
+      └──────────────────────────────────────────────────────────────────────┘
+    -->
+    <script type="application/json" id="issue-config">
+      {
+        "issue": {
+          "id": "1126von",
+          "monthYear": "November 2026",
+          "vol": 2,
+          "no": 11,
+          "title": "Do Ghar, Aik Dil",
+          "coverImage": "./assets/images/bookcover.webp"
+        },
+        "story": {
+          "title": "Do Ghar, Aik Dil",
+          "lines": [
+            {
+              "id": "line-1",
+              "romanUrdu": "September ki pehli subah thi.",
+              "urdu": "ستمبر کی پہلی صبح تھی۔",
+              "english": "It was the first morning of September."
+            },
+            {
+              "id": "line-2",
+              "romanUrdu": "Mahnoor ka school bag tayyar tha, lekin Pakistan wala suitcase abhi tak aadha khula zameen par para tha.",
+              "urdu": "مہنور کا سکول بیگ تیار تھا، لیکن پاکستان والا سوٹ کیس ابھی تک آدھا کھلا زمین پر پڑا تھا۔",
+              "english": "Mahnoor's school bag was ready, but the suitcase from Pakistan still lay half-open on the floor."
+            },
+            {
+              "id": "line-3",
+              "romanUrdu": "Counter par mithai ka dabba rakha tha, aur kamray mein Nani ke diye huay tohfay bikhray huay thay.",
+              "urdu": "کاؤنٹر پر مٹھائی کا ڈبہ رکھا تھا، اور کمرے میں نانی کے دیے ہوئے تحفے بکھرے ہوئے تھے۔",
+              "english": "A box of sweets sat on the counter, and the gifts Nani had given were scattered around the room."
+            },
+            {
+              "id": "line-4",
+              "romanUrdu": "America ka ghar kitna khamosh lagta tha.",
+              "urdu": "امریکہ کا گھر کتنا خاموش لگتا تھا۔",
+              "english": "The house in America felt so quiet."
+            },
+            {
+              "id": "line-5",
+              "romanUrdu": "Na cousins ki awaazein, na chhat wali hawa, na gali ka shor.",
+              "urdu": "نہ کزنز کی آوازیں، نہ چھت والی ہوا، نہ گلی کا شور۔",
+              "english": "No cousins' voices, no rooftop breeze, no noise from the street."
+            },
+            {
+              "id": "line-6",
+              "romanUrdu": "Yahan sirf clock ki tik tik sunai deti thi.",
+              "urdu": "یہاں صرف کلاک کی ٹک ٹک سنائی دیتی تھی۔",
+              "english": "Here, only the tick-tick of the clock could be heard."
+            },
+            {
+              "id": "line-7",
+              "romanUrdu": "Ajeeb baat thi: Pakistan mein bhi woh kabhi kabhi alag mehsoos karti thi.",
+              "urdu": "عجیب بات تھی: پاکستان میں بھی وہ کبھی کبھی الگ محسوس کرتی تھی۔",
+              "english": "It was strange: even in Pakistan, she sometimes felt different too."
+            },
+            {
+              "id": "line-8",
+              "romanUrdu": "Cousins uske lehjay par hanste thay, aur tez Urdu uski samajh se nikal jati thi.",
+              "urdu": "کزنز اس کے لہجے پر ہنستے تھے، اور تیز اردو اس کی سمجھ سے نکل جاتی تھی۔",
+              "english": "Her cousins would laugh at her accent, and fast Urdu would slip past her understanding."
+            },
+            {
+              "id": "line-9",
+              "romanUrdu": "Phir bhi ab usay wahi shor yaad aa raha tha.",
+              "urdu": "پھر بھی اب اسے وہی شور یاد آ رہا تھا۔",
+              "english": "Even so, now she missed that very noise."
+            },
+            {
+              "id": "line-10",
+              "romanUrdu": "Dopahar ko us ne lunch box khola to Ammi ke haath ke aloo parathay ki khushboo aayi.",
+              "urdu": "دوپہر کو اس نے لنچ باکس کھولا تو امی کے ہاتھ کے آلو پراٹھے کی خوشبو آئی۔",
+              "english": "At noon, when she opened her lunch box, the smell of Ammi's homemade aloo paratha drifted out."
+            },
+            { "id": "line-11", "romanUrdu": "Aankhen bhar aayin.", "urdu": "آنکھیں بھر آئیں۔", "english": "Her eyes filled with tears." },
+            {
+              "id": "line-12",
+              "romanUrdu": "Ghar aa kar cousin ka voice note suna: “Jaldi wapas aana, tumhare baghair maza nahi aata.”",
+              "urdu": "گھر آ کر کزن کا وائس نوٹ سنا: “جلدی واپس آنا، تمہارے بغیر مزا نہیں آتا۔”",
+              "english": "When she got home, she listened to a voice note from her cousin: “Come back soon, it's not fun without you.”"
+            },
+            {
+              "id": "line-13",
+              "romanUrdu": "Peechay se Nani ki awaaz aayi.",
+              "urdu": "پیچھے سے نانی کی آواز آئی۔",
+              "english": "In the background, she could hear Nani's voice."
+            },
+            {
+              "id": "line-14",
+              "romanUrdu": "Us shaam Mahnoor ko samajh aaya ke udaasi sirf Pakistan yaad aane ki nahi thi.",
+              "urdu": "اس شام مہنور کو سمجھ آیا کہ اداسی صرف پاکستان یاد آنے کی نہیں تھی۔",
+              "english": "That evening, Mahnoor understood that her sadness was not only about missing Pakistan."
+            },
+            {
+              "id": "line-15",
+              "romanUrdu": "Asal sawaal yeh tha ke Pakistan ko apne saath kaise laaye.",
+              "urdu": "اصل سوال یہ تھا کہ پاکستان کو اپنے ساتھ کیسے لائے۔",
+              "english": "The real question was how to bring Pakistan along with her."
+            },
+            {
+              "id": "line-16",
+              "romanUrdu": "Us ne suitcase khola aur aik chhota sa tohfa nikala — Nani ki di hui chandi ki chooriyan.",
+              "urdu": "اس نے سوٹ کیس کھولا اور ایک چھوٹا سا تحفہ نکالا — نانی کی دی ہوئی چاندی کی چوڑیاں۔",
+              "english": "She opened the suitcase and took out one small gift — the silver bangles Nani had given her."
+            },
+            {
+              "id": "line-17",
+              "romanUrdu": "Unki halki chan chan mein usay Nani ke ghar ki raunak sunai di, aur door se azaan ki goonj bhi.",
+              "urdu": "ان کی ہلکی چن چن میں اسے نانی کے گھر کی رونق سنائی دی، اور دور سے اذان کی گونج بھی۔",
+              "english": "In their soft jingling, she could hear the liveliness of Nani's house, and the distant echo of the azaan too."
+            },
+            {
+              "id": "line-18",
+              "romanUrdu": "Us ne chooriyan apni study table ke paas rakh deen.",
+              "urdu": "اس نے چوڑیاں اپنی سٹڈی ٹیبل کے پاس رکھ دیں۔",
+              "english": "She placed the bangles beside her study table."
+            },
+            {
+              "id": "line-19",
+              "romanUrdu": "Suitcase ab bhi aadha khula tha, lekin dil thora halka ho gaya.",
+              "urdu": "سوٹ کیس اب بھی آدھا کھلا تھا، لیکن دل تھوڑا ہلکا ہو گیا۔",
+              "english": "The suitcase was still half-open, but her heart felt a little lighter."
+            },
+            {
+              "id": "line-20",
+              "romanUrdu": "Pakistan sirf garmiyon ki chhutti nahi tha.",
+              "urdu": "پاکستان صرف گرمیوں کی چھٹی نہیں تھا۔",
+              "english": "Pakistan was not just a summer vacation."
+            },
+            {
+              "id": "line-21",
+              "romanUrdu": "Woh chai mein, Urdu ke lafzon mein, aur Nani ki awaaz mein har roz saath reh sakta tha.",
+              "urdu": "وہ چائے میں، اردو کے لفظوں میں، اور نانی کی آواز میں ہر روز ساتھ رہ سکتا تھا۔",
+              "english": "It could stay with her every day — in her tea, in Urdu words, and in Nani's voice."
+            },
+            {
+              "id": "line-22",
+              "romanUrdu": "Do ghar hona koi kami nahi — yeh bhi aik tohfa tha.",
+              "urdu": "دو گھر ہونا کوئی کمی نہیں — یہ بھی ایک تحفہ تھا۔",
+              "english": "Having two homes was not a shortcoming — this too was a gift."
+            }
+          ]
+        },
+        "vocabulary": {
+          "words": [
+            "mithai",
+            "dabba",
+            "tohfa",
+            "chooriyan",
+            "chandi",
+            "parathay",
+            "aloo",
+            "chai",
+            "kamray",
+            "ghar",
+            "chhat",
+            "gali",
+            "haath",
+            "aankhen",
+            "khola",
+            "bikhray",
+            "hanste",
+            "suna",
+            "chhota",
+            "halka",
+            "khamosh",
+            "ajeeb",
+            "alag",
+            "subah",
+            "dopahar",
+            "shaam",
+            "chhutti",
+            "samajh",
+            "khushboo",
+            "hawa",
+            "awaaz",
+            "shor",
+            "goonj",
+            "azaan",
+            "lehjay",
+            "lafzon",
+            "raunak",
+            "sawaal",
+            "yaad",
+            "udaasi"
+          ]
+        },
+        "activityAnswerKeys": [
+          {
+            "id": "november-charpai-bingo",
+            "title": "Charpai Bingo",
+            "subtitle": "Parent answer key for the Charpai Bingo activity.",
+            "type": "bingo",
+            "squares": [
+              {
+                "number": 1,
+                "prompt": "Where do you like sitting most at home?",
+                "questionRomanUrdu": "Tumhein ghar mein sab se zyada kahan baithna pasand hai?",
+                "questionUrdu": "تمہیں گھر میں سب سے زیادہ کہاں بیٹھنا پسند ہے؟",
+                "starterRomanUrdu": "Mujhe _____ mein baithna pasand hai.",
+                "starterUrdu": "مجھے _____ میں بیٹھنا پسند ہے۔",
+                "examples": [
+                  "Mujhe sehan mein baithna pasand hai.",
+                  "Mujhe sofa par baithna pasand hai."
+                ]
+              },
+              {
+                "number": 2,
+                "prompt": "Ask Dadi or Nani about their childhood.",
+                "questionRomanUrdu": "Dadi/Nani, aap bachpan mein kahan khelti thin?",
+                "questionUrdu": "دادی/نانی، آپ بچپن میں کہاں کھیلتی تھیں؟",
+                "starterRomanUrdu": "Main bachpan mein _____ khelti/khelta tha/thi.",
+                "starterUrdu": "میں بچپن میں _____ کھیلتی/کھیلتا تھا/تھی۔",
+                "examples": [
+                  "Main bachpan mein gali mein khelti thi.",
+                  "Main bachpan mein apne cousins ke saath khelta tha."
+                ]
+              },
+              {
+                "number": 3,
+                "prompt": "Name something made of wood.",
+                "starterRomanUrdu": "Yeh _____ lakri se bana/bani hai.",
+                "starterUrdu": "یہ _____ لکڑی سے بنا/بنی ہے۔",
+                "examples": [
+                  "Darwaza lakri se bana hai.",
+                  "Kursi lakri se bani hai."
+                ]
+              },
+              {
+                "number": 4,
+                "prompt": "Who fixes things around your home?",
+                "questionRomanUrdu": "Ghar mein cheezein kaun theek karta hai?",
+                "questionUrdu": "گھر میں چیزیں کون ٹھیک کرتا ہے؟",
+                "starterRomanUrdu": "Hamare ghar mein _____ cheezein theek karte hain.",
+                "starterUrdu": "ہمارے گھر میں _____ چیزیں ٹھیک کرتے ہیں۔",
+                "examples": [
+                  "Abu cheezein theek karte hain.",
+                  "Dada cheezein theek karte hain."
+                ]
+              },
+              {
+                "number": 5,
+                "prompt": "Share an old family memory.",
+                "starterRomanUrdu": "Mujhe yaad hai jab hum _____.",
+                "starterUrdu": "مجھے یاد ہے جب ہم _____۔",
+                "examples": [
+                  "Mujhe yaad hai jab hum sab gaon gaye thay.",
+                  "Mujhe yaad hai jab hum Dadi ke ghar gaye thay."
+                ]
+              },
+              {
+                "number": 6,
+                "prompt": "What is a charpai made of?",
+                "questionRomanUrdu": "Charpai kis cheez se banti hai?",
+                "questionUrdu": "چارپائی کس چیز سے بنتی ہے؟",
+                "starterRomanUrdu": "Charpai _____ aur _____ se banti hai.",
+                "starterUrdu": "چارپائی _____ اور _____ سے بنتی ہے۔",
+                "examples": [
+                  "Charpai lakri aur rassi se banti hai.",
+                  "Charpai lakri ke frame aur rassi se banti hai."
+                ]
+              },
+              {
+                "number": 7,
+                "prompt": "Who do you enjoy sitting and talking with?",
+                "starterRomanUrdu": "Mujhe _____ ke saath baith kar baatein karna pasand hai.",
+                "starterUrdu": "مجھے _____ کے ساتھ بیٹھ کر باتیں کرنا پسند ہے۔",
+                "examples": [
+                  "Mujhe Dadi ke saath baatein karna pasand hai.",
+                  "Mujhe apne cousins ke saath baatein karna pasand hai."
+                ]
+              },
+              {
+                "number": 8,
+                "prompt": "Pretend to weave rope with your fingers.",
+                "phraseRomanUrdu": "Main bunai kar raha/rahi hoon!",
+                "phraseUrdu": "میں بُنائی کر رہا/رہی ہوں!",
+                "examples": [
+                  "Rassi upar se guzarti hai.",
+                  "Rassi neeche se guzarti hai."
+                ]
+              },
+              {
+                "number": 9,
+                "prompt": "What do you use to sleep on at night?",
+                "questionRomanUrdu": "Raat ko sone ke liye tum kya istemal karte ho?",
+                "questionUrdu": "رات کو سونے کے لیے تم کیا استعمال کرتے ہو؟",
+                "starterRomanUrdu": "Main raat ko _____ par sota/soti hoon.",
+                "starterUrdu": "میں رات کو _____ پر سوتا/سوتی ہوں۔",
+                "examples": [
+                  "Main raat ko bistar par sota hoon.",
+                  "Main raat ko charpai par soti hoon."
+                ]
+              },
+              {
+                "number": 10,
+                "prompt": "What do you like to do outside?",
+                "starterRomanUrdu": "Mujhe bahar _____ karna pasand hai.",
+                "starterUrdu": "مجھے باہر _____ کرنا پسند ہے۔",
+                "examples": [
+                  "Mujhe bahar khelna pasand hai.",
+                  "Mujhe bahar dosto ke saath milna pasand hai."
+                ]
+              },
+              {
+                "number": 11,
+                "prompt": "Name something you can sit on.",
+                "starterRomanUrdu": "Hum _____ par baith sakte hain.",
+                "starterUrdu": "ہم _____ پر بیٹھ سکتے ہیں۔",
+                "examples": [
+                  "Hum kursi par baith sakte hain.",
+                  "Hum charpai par baith sakte hain."
+                ]
+              },
+              {
+                "number": 12,
+                "prompt": "What is your favourite thing to do with family?",
+                "starterRomanUrdu": "Mujhe apne ghar walon ke saath _____ karna pasand hai.",
+                "starterUrdu": "مجھے اپنے گھر والوں کے ساتھ _____ کرنا پسند ہے۔",
+                "examples": [
+                  "Mujhe apne ghar walon ke saath baatein karna pasand hai.",
+                  "Mujhe apne ghar walon ke saath khaana khana pasand hai."
+                ]
+              },
+              {
+                "number": 13,
+                "prompt": "FREE SPACE — say one Urdu word you know!",
+                "starterRomanUrdu": "Mujhe yeh lafz pata hai: _____.",
+                "starterUrdu": "مجھے یہ لفظ پتا ہے: _____۔",
+                "examples": [
+                  "Mujhe yeh lafz pata hai: charpai.",
+                  "Mujhe yeh lafz pata hai: ghar."
+                ]
+              },
+              {
+                "number": 14,
+                "prompt": "Where do people sit outside in Pakistan?",
+                "starterRomanUrdu": "Pakistan mein log bahar _____ par baithte hain.",
+                "starterUrdu": "پاکستان میں لوگ باہر _____ پر بیٹھتے ہیں۔",
+                "examples": [
+                  "Pakistan mein log bahar charpai par baithte hain.",
+                  "Pakistan mein log bahar sehan mein baithte hain."
+                ]
+              },
+              {
+                "number": 15,
+                "prompt": "What can you see from your window?",
+                "starterRomanUrdu": "Mere khidki se _____ nazar aata/aati hai.",
+                "starterUrdu": "میری کھڑکی سے _____ نظر آتا/آتی ہے۔",
+                "examples": [
+                  "Mere khidki se darakht nazar aata hai.",
+                  "Mere khidki se gali nazar aati hai."
+                ]
+              },
+              {
+                "number": 16,
+                "prompt": "What animal might you find near a charpai outside?",
+                "starterRomanUrdu": "Bahar charpai ke paas _____ mil sakta hai.",
+                "starterUrdu": "باہر چارپائی کے پاس _____ مل سکتا ہے۔",
+                "examples": [
+                  "Bahar charpai ke paas billi mil sakti hai.",
+                  "Bahar charpai ke paas murgi mil sakti hai."
+                ]
+              },
+              {
+                "number": 17,
+                "prompt": "Name a room in your home.",
+                "starterRomanUrdu": "Hamare ghar mein _____ hai.",
+                "starterUrdu": "ہمارے گھر میں _____ ہے۔",
+                "examples": [
+                  "Hamare ghar mein baithak hai.",
+                  "Hamare ghar mein rasoi hai."
+                ]
+              },
+              {
+                "number": 18,
+                "prompt": "What do you use a rope for?",
+                "starterRomanUrdu": "Rassi _____ ke liye istemal hoti hai.",
+                "starterUrdu": "رسی _____ کے لیے استعمال ہوتی ہے۔",
+                "examples": [
+                  "Rassi jhula banane ke liye istemal hoti hai.",
+                  "Rassi cheezein baandhne ke liye istemal hoti hai."
+                ]
+              },
+              {
+                "number": 19,
+                "prompt": "What do you do before going to sleep?",
+                "starterRomanUrdu": "Sone se pehle main _____ karta/karti hoon.",
+                "starterUrdu": "سونے سے پہلے میں _____ کرتا/کرتی ہوں۔",
+                "examples": [
+                  "Sone se pehle main kitab parhta hoon.",
+                  "Sone se pehle main daant saaf karti hoon."
+                ]
+              },
+              {
+                "number": 20,
+                "prompt": "Name something old in your home.",
+                "starterRomanUrdu": "Hamare ghar mein ek purani _____ hai.",
+                "starterUrdu": "ہمارے گھر میں ایک پرانی _____ ہے۔",
+                "examples": [
+                  "Hamare ghar mein ek purani ghadi hai.",
+                  "Hamare ghar mein ek purana sofa hai."
+                ]
+              },
+              {
+                "number": 21,
+                "prompt": "What do you like to eat outside?",
+                "starterRomanUrdu": "Mujhe bahar _____ khana pasand hai.",
+                "starterUrdu": "مجھے باہر _____ کھانا پسند ہے۔",
+                "examples": [
+                  "Mujhe bahar chaat khana pasand hai.",
+                  "Mujhe bahar ice cream khana pasand hai."
+                ]
+              },
+              {
+                "number": 22,
+                "prompt": "Who made your home feel special?",
+                "starterRomanUrdu": "_____ ne hamare ghar ko khaas banaya.",
+                "starterUrdu": "_____ نے ہمارے گھر کو خاص بنایا۔",
+                "examples": [
+                  "Ami ne hamare ghar ko khaas banaya.",
+                  "Dadi ne hamare ghar ko khaas banaya."
+                ]
+              },
+              {
+                "number": 23,
+                "prompt": "What colour is your charpai or favourite chair?",
+                "starterRomanUrdu": "Meri charpai/kursi _____ rang ki hai.",
+                "starterUrdu": "میری چارپائی/کرسی _____ رنگ کی ہے۔",
+                "examples": [
+                  "Meri kursi neeli hai.",
+                  "Meri charpai geeli rassi wali hai."
+                ]
+              },
+              {
+                "number": 24,
+                "prompt": "What sound do you hear at home?",
+                "starterRomanUrdu": "Hamare ghar mein _____ ki awaaz aati hai.",
+                "starterUrdu": "ہمارے گھر میں _____ کی آواز آتی ہے۔",
+                "examples": [
+                  "Hamare ghar mein TV ki awaaz aati hai.",
+                  "Hamare ghar mein bacho ki hansi ki awaaz aati hai."
+                ]
+              },
+              {
+                "number": 25,
+                "prompt": "Tell about a time you helped fix something.",
+                "starterRomanUrdu": "Aik baar main ne _____ theek karne mein madad ki thi.",
+                "starterUrdu": "ایک بار میں نے _____ ٹھیک کرنے میں مدد کی تھی۔",
+                "examples": [
+                  "Aik baar main ne apna khilona theek kiya tha.",
+                  "Aik baar main ne Abu ke saath kursi theek ki thi."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "charpai-how-to",
+            "title": "How To: Build Your Chaarpai",
+            "subtitle": "Step-by-step instructions for this month's paper craft activity.",
+            "type": "link",
+            "description": "Follow along to cut, layer, and assemble your very own chaarpai paper craft.",
+            "href": "INSTAGRAM_LINK_PLACEHOLDER",
+            "linkLabel": "View the tutorial"
+          }
+        ],
+        "games": {
+          "audioNewsletter": {
+            "enabled": true,
+            "game": {
+              "title": "Do Ghar, Aik Dil",
+              "audioBase": "./assets/audio/",
+              "pages": [
+                {
+                  "heading": "Story Time",
+                  "tag": "Main Story",
+                  "tagClass": "story",
+                  "sections": [{ "audio": "story.mp3", "title": "Do Ghar, Aik Dil", "sub": "This Month's Story" }]
+                },
+                {
+                  "heading": "Aaj Ka Lafz",
+                  "tag": "Vocabulary Builder",
+                  "tagClass": "vocab",
+                  "sections": [{ "audio": "askdada.mp3", "title": "Aaj Ka Lafz", "sub": "Word of the Day — Pardes" }]
+                }
+              ]
+            }
+          },
+          "fillTheKahani": {
+            "enabled": true,
+            "game": {
+              "title": "Charpai",
+              "subtitle": "Fill in missing words from this month's kahani.",
+              "story": {
+                "title": "Charpai",
+                "lines": [
+                  { "id": "line-1", "romanUrdu": "Sehan mein dhoop phaili hui thi.", "urdu": "صحن میں دھوپ پھیلی ہوئی تھی۔", "english": "Sunlight was spread across the courtyard." },
+                  { "id": "line-2", "romanUrdu": "Sana charpai par aa kar baithi to beech ki rassi neeche jhuk gayi.", "urdu": "ثنا چارپائی پر آ کر بیٹھی تو بیچ کی رسی نیچے جھک گئی۔", "english": "When Sana came and sat on the charpai, the rope in the middle sagged." },
+                  { "id": "line-3", "romanUrdu": "Dadi, kal mehmaan aa rahe hain.", "urdu": "دادی، کل مہمان آ رہے ہیں۔", "english": "Dadi, guests are coming tomorrow." },
+                  { "id": "line-4", "romanUrdu": "Is par kaun baithega?", "urdu": "اس پر کون بیٹھے گا؟", "english": "Who will sit on this?" },
+                  { "id": "line-5", "romanUrdu": "Nayi le lete hain.", "urdu": "نئی لے لیتے ہیں۔", "english": "Let's get a new one." },
+                  { "id": "line-6", "romanUrdu": "Pehle Bashir sahib ko dikha lo.", "urdu": "پہلے بشیر صاحب کو دکھا لو۔", "english": "Show it to Bashir sahib first." },
+                  { "id": "line-7", "romanUrdu": "Dadi ne kaha, shayad sirf rassi badalni ho.", "urdu": "دادی نے کہا، شاید صرف رسی بدلنی ہو۔", "english": "Dadi said, maybe only the rope needs changing." },
+                  { "id": "line-8", "romanUrdu": "Bashir sahib ne lakri ka frame aur chaaron paaye hila kar dekhay.", "urdu": "بشیر صاحب نے لکڑی کا فریم اور چاروں پائے ہلا کر دیکھے۔", "english": "Bashir sahib shook the wooden frame and all four legs to test them." },
+                  { "id": "line-9", "romanUrdu": "Jor mazboot hain.", "urdu": "جوڑ مضبوط ہیں۔", "english": "The joints are strong." },
+                  { "id": "line-10", "romanUrdu": "Yeh abhi chal sakti hai.", "urdu": "یہ ابھی چل سکتی ہے۔", "english": "This one can still keep going." },
+                  { "id": "line-11", "romanUrdu": "Unhon ne purani rassi nikaali.", "urdu": "انہوں نے پرانی رسی نکالی۔", "english": "He pulled out the old rope." },
+                  { "id": "line-12", "romanUrdu": "Aur charpai mein nayi rassi lagane lage.", "urdu": "اور چارپائی میں نئی رسی لگانے لگے۔", "english": "And began fitting new rope into the charpai." },
+                  { "id": "line-13", "romanUrdu": "Sana paas khari dekhti rahi.", "urdu": "ثنا پاس کھڑی دیکھتی رہی۔", "english": "Sana stood nearby, watching." },
+                  { "id": "line-14", "romanUrdu": "Rassi kabhi upar se guzarti, kabhi neeche se.", "urdu": "رسی کبھی اوپر سے گزرتی، کبھی نیچے سے۔", "english": "The rope passed sometimes over, sometimes under." },
+                  { "id": "line-15", "romanUrdu": "Main bhi kar loon?", "urdu": "میں بھی کر لوں؟", "english": "Can I try too?" },
+                  { "id": "line-16", "romanUrdu": "Bashir sahib ne rassi usay de di.", "urdu": "بشیر صاحب نے رسی اسے دے دی۔", "english": "Bashir sahib handed her the rope." },
+                  { "id": "line-17", "romanUrdu": "Sana ne jaldi jaldi do qataarein buneen.", "urdu": "ثنا نے جلدی جلدی دو قطاریں بُنیں۔", "english": "Sana quickly wove two rows." },
+                  { "id": "line-18", "romanUrdu": "Magar aik jagah rassi dheeli reh gayi.", "urdu": "مگر ایک جگہ رسی ڈھیلی رہ گئی۔", "english": "But in one spot the rope was left loose." },
+                  { "id": "line-19", "romanUrdu": "Agar mehmaan yahan baithay aur charpai toot gayi,", "urdu": "اگر مہمان یہاں بیٹھے اور چارپائی ٹوٹ گئی،", "english": "If the guests sit here and the charpai breaks," },
+                  { "id": "line-20", "romanUrdu": "To mujhe hi nayi khareedni paregi.", "urdu": "تو مجھے ہی نئی خریدنی پڑے گی۔", "english": "Then I'll be the one who has to buy a new one." },
+                  { "id": "line-21", "romanUrdu": "Bashir sahib hans paray.", "urdu": "بشیر صاحب ہنس پڑے۔", "english": "Bashir sahib burst out laughing." },
+                  { "id": "line-22", "romanUrdu": "Abhi se haar maan li?", "urdu": "ابھی سے ہار مان لی؟", "english": "Giving up already?" },
+                  { "id": "line-23", "romanUrdu": "Idhar se dobara kheencho.", "urdu": "اِدھر سے دوبارہ کھینچو۔", "english": "Pull it again from this side." },
+                  { "id": "line-24", "romanUrdu": "Sana ne dheela hissa khola.", "urdu": "ثنا نے ڈھیلا حصہ کھولا۔", "english": "Sana undid the loose section." },
+                  { "id": "line-25", "romanUrdu": "Rassi ki khurduri satah uski ungliyon se ragri.", "urdu": "رسی کی کھردری سطح اس کی انگلیوں سے رگڑی۔", "english": "The rough surface of the rope rubbed against her fingers." },
+                  { "id": "line-26", "romanUrdu": "Is baar us ne ahista kheench kar bunai barabar ki.", "urdu": "اس بار اس نے آہستہ کھینچ کر بُنائی برابر کی۔", "english": "This time she pulled slowly and made the weaving even." },
+                  { "id": "line-27", "romanUrdu": "Dadi ne lakri ke chikne kinaare par haath phera.", "urdu": "دادی نے لکڑی کے چکنے کنارے پر ہاتھ پھیرا۔", "english": "Dadi ran her hand along the smooth wooden edge." },
+                  { "id": "line-28", "romanUrdu": "Jab tum pehli naukri se der se aati thin,", "urdu": "جب تم پہلی نوکری سے دیر سے آتی تھیں،", "english": "When you used to come home late from your first job," },
+                  { "id": "line-29", "romanUrdu": "Main yahin baith kar tumhara intizaar karti thi.", "urdu": "میں یہیں بیٹھ کر تمہارا انتظار کرتی تھی۔", "english": "I would sit right here and wait for you." },
+                  { "id": "line-30", "romanUrdu": "Tumhare liye jagah chhor deti thi.", "urdu": "تمہارے لیے جگہ چھوڑ دیتی تھی۔", "english": "I always saved a spot for you." },
+                  { "id": "line-31", "romanUrdu": "Sana ke haath ruk gaye.", "urdu": "ثنا کے ہاتھ رک گئے۔", "english": "Sana's hands stopped." },
+                  { "id": "line-32", "romanUrdu": "Aur main aatay hi saari shikayatein sunane lagti thi.", "urdu": "اور میں آتے ہی ساری شکایتیں سنانے لگتی تھی۔", "english": "And the moment I got home, I'd start telling you all my complaints." },
+                  { "id": "line-33", "romanUrdu": "Chai thandi ho jaati thi.", "urdu": "چائے ٹھنڈی ہو جاتی تھی۔", "english": "The chai would go cold." },
+                  { "id": "line-34", "romanUrdu": "Tumhari baatein khatam nahi hoti thin.", "urdu": "تمہاری باتیں ختم نہیں ہوتی تھیں۔", "english": "You still wouldn't have finished talking." },
+                  { "id": "line-35", "romanUrdu": "Shaam tak charpai tayyar thi.", "urdu": "شام تک چارپائی تیار تھی۔", "english": "By evening the charpai was ready." },
+                  { "id": "line-36", "romanUrdu": "Sana ne baith kar dekha.", "urdu": "ثنا نے بیٹھ کر دیکھا۔", "english": "Sana sat down to test it." },
+                  { "id": "line-37", "romanUrdu": "Ab beech ka hissa nahi dhansa.", "urdu": "اب بیچ کا حصہ نہیں دھنسا۔", "english": "The middle no longer sagged." },
+                  { "id": "line-38", "romanUrdu": "Woh thora sa khisak gayi.", "urdu": "وہ تھوڑا سا کھسک گئی۔", "english": "She shifted over a little." },
+                  { "id": "line-39", "romanUrdu": "Aur paas wali jagah par haath rakh diya.", "urdu": "اور پاس والی جگہ پر ہاتھ رکھ دیا۔", "english": "And placed her hand on the spot beside her." },
+                  { "id": "line-40", "romanUrdu": "Dadi, chai yahin piyenge.", "urdu": "دادی، چائے یہیں پئیں گے۔", "english": "Dadi, we'll have our chai right here." },
+                  { "id": "line-41", "romanUrdu": "Aaj aap sunayein.", "urdu": "آج آپ سنائیں۔", "english": "Today, you do the talking." }
+                ]
+              },
+              "questions": [
+                {
+                  "id": "nov26-l1-1",
+                  "level": 1,
+                  "sourceLineIds": ["line-2"],
+                  "missingWords": ["rassi"],
+                  "romanUrdu": "Sana charpai par aa kar baithi to beech ki ___ neeche jhuk gayi.",
+                  "urdu": "ثنا چارپائی پر آ کر بیٹھی تو بیچ کی ___ نیچے جھک گئی۔",
+                  "english": "When Sana came and sat on the charpai, the rope in the middle sagged.",
+                  "completedRomanUrdu": "Sana charpai par aa kar baithi to beech ki rassi neeche jhuk gayi.",
+                  "completedUrdu": "ثنا چارپائی پر آ کر بیٹھی تو بیچ کی رسی نیچے جھک گئی۔",
+                  "completedEnglish": "When Sana came and sat on the charpai, the rope in the middle sagged.",
+                  "choices": [
+                    { "value": "rassi", "romanUrdu": "rassi", "urdu": "رسی", "english": "rope" },
+                    { "value": "lakri", "romanUrdu": "lakri", "urdu": "لکڑی", "english": "wood" },
+                    { "value": "dhoop", "romanUrdu": "dhoop", "urdu": "دھوپ", "english": "sunlight" }
+                  ],
+                  "answer": ["rassi"]
+                },
+                {
+                  "id": "nov26-l1-2",
+                  "level": 1,
+                  "sourceLineIds": ["line-9"],
+                  "missingWords": ["mazboot"],
+                  "romanUrdu": "Jor ___ hain.",
+                  "urdu": "جوڑ ___ ہیں۔",
+                  "english": "The joints are strong.",
+                  "completedRomanUrdu": "Jor mazboot hain.",
+                  "completedUrdu": "جوڑ مضبوط ہیں۔",
+                  "completedEnglish": "The joints are strong.",
+                  "choices": [
+                    { "value": "mazboot", "romanUrdu": "mazboot", "urdu": "مضبوط", "english": "strong" },
+                    { "value": "dheeli", "romanUrdu": "dheeli", "urdu": "ڈھیلی", "english": "loose" },
+                    { "value": "purani", "romanUrdu": "purani", "urdu": "پرانی", "english": "old" }
+                  ],
+                  "answer": ["mazboot"]
+                },
+                {
+                  "id": "nov26-l1-3",
+                  "level": 1,
+                  "sourceLineIds": ["line-35"],
+                  "missingWords": ["tayyar"],
+                  "romanUrdu": "Shaam tak charpai ___ thi.",
+                  "urdu": "شام تک چارپائی ___ تھی۔",
+                  "english": "By evening the charpai was ready.",
+                  "completedRomanUrdu": "Shaam tak charpai tayyar thi.",
+                  "completedUrdu": "شام تک چارپائی تیار تھی۔",
+                  "completedEnglish": "By evening the charpai was ready.",
+                  "choices": [
+                    { "value": "tayyar", "romanUrdu": "tayyar", "urdu": "تیار", "english": "ready" },
+                    { "value": "dheeli", "romanUrdu": "dheeli", "urdu": "ڈھیلی", "english": "loose" },
+                    { "value": "nayi", "romanUrdu": "nayi", "urdu": "نئی", "english": "new" }
+                  ],
+                  "answer": ["tayyar"]
+                },
+                {
+                  "id": "nov26-l2-1",
+                  "level": 2,
+                  "sourceLineIds": ["line-11", "line-12"],
+                  "missingWords": ["purani", "nayi"],
+                  "romanUrdu": "Unhon ne ___ rassi nikaali. Aur charpai mein ___ rassi lagane lage.",
+                  "urdu": "انہوں نے ___ رسی نکالی۔ اور چارپائی میں ___ رسی لگانے لگے۔",
+                  "english": "He pulled out the old rope. And began fitting new rope into the charpai.",
+                  "completedRomanUrdu": "Unhon ne purani rassi nikaali. Aur charpai mein nayi rassi lagane lage.",
+                  "completedUrdu": "انہوں نے پرانی رسی نکالی۔ اور چارپائی میں نئی رسی لگانے لگے۔",
+                  "completedEnglish": "He pulled out the old rope. And began fitting new rope into the charpai.",
+                  "choices": [
+                    { "value": "purani", "romanUrdu": "purani", "urdu": "پرانی", "english": "old" },
+                    { "value": "nayi", "romanUrdu": "nayi", "urdu": "نئی", "english": "new" },
+                    { "value": "dheeli", "romanUrdu": "dheeli", "urdu": "ڈھیلی", "english": "loose" },
+                    { "value": "mazboot", "romanUrdu": "mazboot", "urdu": "مضبوط", "english": "strong" }
+                  ],
+                  "answer": ["purani", "nayi"]
+                },
+                {
+                  "id": "nov26-l2-2",
+                  "level": 2,
+                  "sourceLineIds": ["line-14"],
+                  "missingWords": ["upar", "neeche"],
+                  "romanUrdu": "Rassi kabhi ___ se guzarti, kabhi ___ se.",
+                  "urdu": "رسی کبھی ___ سے گزرتی، کبھی ___ سے۔",
+                  "english": "The rope passed sometimes over, sometimes under.",
+                  "completedRomanUrdu": "Rassi kabhi upar se guzarti, kabhi neeche se.",
+                  "completedUrdu": "رسی کبھی اوپر سے گزرتی، کبھی نیچے سے۔",
+                  "completedEnglish": "The rope passed sometimes over, sometimes under.",
+                  "choices": [
+                    { "value": "upar", "romanUrdu": "upar", "urdu": "اوپر", "english": "above" },
+                    { "value": "neeche", "romanUrdu": "neeche", "urdu": "نیچے", "english": "below" },
+                    { "value": "ahista", "romanUrdu": "ahista", "urdu": "آہستہ", "english": "slowly" },
+                    { "value": "khurduri", "romanUrdu": "khurduri", "urdu": "کھردری", "english": "rough" }
+                  ],
+                  "answer": ["upar", "neeche"]
+                },
+                {
+                  "id": "nov26-l3-1",
+                  "level": 3,
+                  "sourceLineIds": ["line-25", "line-26"],
+                  "missingWords": ["khurduri", "ungliyon", "ahista"],
+                  "romanUrdu": "Rassi ki ___ satah uski ___ se ragri. Is baar us ne ___ kheench kar bunai barabar ki.",
+                  "urdu": "رسی کی ___ سطح اس کی ___ سے رگڑی۔ اس بار اس نے ___ کھینچ کر بُنائی برابر کی۔",
+                  "english": "The rough surface of the rope rubbed against her fingers. This time she pulled slowly and made the weaving even.",
+                  "completedRomanUrdu": "Rassi ki khurduri satah uski ungliyon se ragri. Is baar us ne ahista kheench kar bunai barabar ki.",
+                  "completedUrdu": "رسی کی کھردری سطح اس کی انگلیوں سے رگڑی۔ اس بار اس نے آہستہ کھینچ کر بُنائی برابر کی۔",
+                  "completedEnglish": "The rough surface of the rope rubbed against her fingers. This time she pulled slowly and made the weaving even.",
+                  "choices": [
+                    { "value": "khurduri", "romanUrdu": "khurduri", "urdu": "کھردری", "english": "rough" },
+                    { "value": "ungliyon", "romanUrdu": "ungliyon", "urdu": "انگلیوں", "english": "fingers" },
+                    { "value": "ahista", "romanUrdu": "ahista", "urdu": "آہستہ", "english": "slowly" },
+                    { "value": "rassi", "romanUrdu": "rassi", "urdu": "رسی", "english": "rope" },
+                    { "value": "mazboot", "romanUrdu": "mazboot", "urdu": "مضبوط", "english": "strong" }
+                  ],
+                  "answer": ["khurduri", "ungliyon", "ahista"]
+                },
+                {
+                  "id": "nov26-l4-1",
+                  "level": 4,
+                  "sourceLineIds": ["line-28", "line-29", "line-30", "line-31"],
+                  "missingWords": ["naukri", "intizaar", "jagah", "haath"],
+                  "romanUrdu": "Jab tum pehli ___ se der se aati thin, Main yahin baith kar tumhara ___ karti thi. Tumhare liye ___ chhor deti thi. Sana ke ___ ruk gaye.",
+                  "urdu": "جب تم پہلی ___ سے دیر سے آتی تھیں، میں یہیں بیٹھ کر تمہارا ___ کرتی تھی۔ تمہارے لیے ___ چھوڑ دیتی تھی۔ ثنا کے ___ رک گئے۔",
+                  "english": "When you used to come home late from your first job, I would sit right here and wait for you. I always saved a spot for you. Sana's hands stopped.",
+                  "completedRomanUrdu": "Jab tum pehli naukri se der se aati thin, Main yahin baith kar tumhara intizaar karti thi. Tumhare liye jagah chhor deti thi. Sana ke haath ruk gaye.",
+                  "completedUrdu": "جب تم پہلی نوکری سے دیر سے آتی تھیں، میں یہیں بیٹھ کر تمہارا انتظار کرتی تھی۔ تمہارے لیے جگہ چھوڑ دیتی تھی۔ ثنا کے ہاتھ رک گئے۔",
+                  "completedEnglish": "When you used to come home late from your first job, I would sit right here and wait for you. I always saved a spot for you. Sana's hands stopped.",
+                  "choices": [
+                    { "value": "naukri", "romanUrdu": "naukri", "urdu": "نوکری", "english": "job" },
+                    { "value": "intizaar", "romanUrdu": "intizaar", "urdu": "انتظار", "english": "waiting" },
+                    { "value": "jagah", "romanUrdu": "jagah", "urdu": "جگہ", "english": "place / spot" },
+                    { "value": "haath", "romanUrdu": "haath", "urdu": "ہاتھ", "english": "hands" },
+                    { "value": "shikayatein", "romanUrdu": "shikayatein", "urdu": "شکایتیں", "english": "complaints" },
+                    { "value": "chai", "romanUrdu": "chai", "urdu": "چائے", "english": "tea" }
+                  ],
+                  "answer": ["naukri", "intizaar", "jagah", "haath"]
+                }
+              ]
+            }
+          },
+          "flashcards": { "enabled": true },
+          "quiz": { "enabled": true },
+          "matching": { "enabled": true },
+          "riddles": { "enabled": true },
+          "memory": { "enabled": true },
+          "wordsearch": { "enabled": true },
+          "speedgrid": { "enabled": true },
+          "fallingwords": { "enabled": true }
+        }
+      }
+    </script>
+
+    <script src="/qr/assets/js/issue-loader.js"></script>
+    <script type="module" src="/qr/assets/js/index.js"></script>
+
+    <script>
+      const iconSrc = "https://img.icons8.com/color/96/like--v1.png";
+
+      for (let i = 0; i < 15; i++) {
+        const icon = document.createElement("img");
+        icon.src = iconSrc;
+        icon.classList.add("heart");
+        icon.style.left = Math.random() * 100 + "vw";
+        icon.style.animationDelay = Math.random() * 10 + "s";
+        icon.style.width = (16 + Math.random() * 10).toFixed(2) + "px";
+        icon.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + "s";
+        document.body.appendChild(icon);
+      }
+    </script>
+  </body>
+</html>

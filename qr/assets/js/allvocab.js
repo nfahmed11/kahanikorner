@@ -588,6 +588,13 @@ function renderCards() {
     wrapper.dataset.id = entry.id;
 
     wrapper.innerHTML = `
+      <button type="button" class="card-audio-btn" aria-label="Hear word" title="Hear word" data-audio-state="idle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
       <button type="button" class="card-know-btn${isKnown ? " known" : ""}"
               aria-label="${isKnown ? "Unmark" : "Mark"} as known"
               aria-pressed="${isKnown}" title="${isKnown ? "Unmark known" : "I know this!"}">
@@ -675,11 +682,63 @@ function syncFiltersBadge() {
   els.toggleFiltersBtn.classList.toggle("has-active-filters", activeCount > 0);
 }
 
+// ---------- Audio playback ----------
+
+let _currentAudio = null;
+
+function playWordAudio(btn, entry) {
+  if (btn.dataset.audioState === "loading" || btn.dataset.audioState === "playing") return;
+
+  const audioPath = `/qr/assets/audio/words/${entry.id}.mp3`;
+  const audio = new Audio(audioPath);
+
+  btn.dataset.audioState = "loading";
+
+  audio.addEventListener("canplaythrough", () => {
+    btn.dataset.audioState = "playing";
+    if (_currentAudio && _currentAudio !== audio) {
+      _currentAudio.pause();
+      _currentAudio = null;
+    }
+    _currentAudio = audio;
+    audio.play();
+  }, { once: true });
+
+  audio.addEventListener("ended", () => {
+    btn.dataset.audioState = "idle";
+    if (_currentAudio === audio) _currentAudio = null;
+  }, { once: true });
+
+  audio.addEventListener("error", () => {
+    // Audio file not yet available — fall back to Web Speech API
+    btn.dataset.audioState = "idle";
+    const shown = shownForm(entry);
+    const text = shown.urdu || shown.roman || shown.english;
+    if (!text || !window.speechSynthesis) return;
+    const utter = new SpeechSynthesisUtterance(shown.urdu || shown.roman);
+    if (shown.urdu) utter.lang = "ur-PK";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+  }, { once: true });
+
+  audio.load();
+}
+
 // ---------- Event handlers ----------
 
 function handleCardClick(e) {
   const wrapper = e.target.closest(".card-wrapper");
   if (!wrapper) return;
+
+  // Audio button
+  const audioBtn = e.target.closest(".card-audio-btn");
+  if (audioBtn) {
+    e.stopPropagation();
+    const id = wrapper.dataset.id;
+    const entry = storyVocab.find((v) => v.id === id);
+    if (entry) playWordAudio(audioBtn, entry);
+    return;
+  }
 
   // "I know this" button
   const knowBtn = e.target.closest(".card-know-btn");

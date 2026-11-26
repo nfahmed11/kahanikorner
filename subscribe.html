@@ -865,12 +865,17 @@
       .checkout-btn {
         width: 100%;
         padding: 1.25rem;
-        background: var(--granite);
+        background: var(--deep-teal);
         color: var(--warm-white);
         border: none;
         border-radius: var(--radius-pill);
         font-size: 1.125rem;
         font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        cursor: pointer;
         transition:
           transform 0.2s,
           box-shadow 0.2s;
@@ -878,8 +883,13 @@
       }
 
       .checkout-btn:hover {
-        box-shadow: 0 2px 0 0 var(--color-teal-dark);
-        transform: translateY(2px);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 0 0 var(--color-teal-dark);
+      }
+
+      .checkout-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 0 0 0 var(--color-teal-dark);
       }
 
       .empty-cart-msg {
@@ -1581,10 +1591,9 @@
         width: 100%;
         margin-top: 0.75rem;
         padding: 0.9rem;
-        /* Same dark-teal treatment as the shared .kk-cta and the Shop's Buy Now. */
-        background: var(--deep-teal);
-        color: var(--warm-white);
-        border: 2px solid var(--deep-teal);
+        background: var(--soft-blush);
+        color: var(--granite);
+        border: 2px solid var(--granite);
         border-radius: var(--radius-pill);
         font-weight: 700;
         font-size: 0.95rem;
@@ -1593,17 +1602,18 @@
         justify-content: center;
         gap: 0.5rem;
         transition: all 0.2s;
-        box-shadow: 0 4px 0 var(--color-teal-dark);
+        box-shadow: 0 4px 0 var(--rosy-taupe);
       }
 
       .add-to-cart-btn:hover {
+        background: var(--cotton-rose);
         transform: translateY(-2px);
-        box-shadow: 0 6px 0 var(--color-teal-dark);
+        box-shadow: 0 6px 0 var(--rosy-taupe);
       }
 
       .add-to-cart-btn:active {
         transform: translateY(0);
-        box-shadow: 0 0 0 var(--deep-teal);
+        box-shadow: 0 0 0 var(--rosy-taupe);
       }
 
       /* Pricing breakdown shown on the card before the buttons */
@@ -2073,6 +2083,18 @@
       .product-card--featured .kk-cta {
         flex: 1 1 9.5rem;
         white-space: nowrap;
+      }
+
+      .kk-cta {
+        background: var(--soft-blush);
+        color: var(--granite);
+        border-color: var(--granite);
+        box-shadow: 0 4px 0 var(--rosy-taupe);
+      }
+
+      .kk-cta:hover {
+        background: var(--cotton-rose);
+        box-shadow: 0 6px 0 var(--rosy-taupe);
       }
 
       /* Archive cover: the real past editions cascaded like a small stack of mail, oldest at
