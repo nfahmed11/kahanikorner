@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Microsoft Analytics tag to track analytics -->
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "tp6dow982y");
+    </script>
+
+    <!-- Google tag -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-N97Z02BGG4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-N97Z02BGG4");
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">Kahani Korner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&family=Authentic+Sans:wght@400;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="/qr/assets/css/index.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="https://kahanikorner.com/">
+        <img
+          src="/assets/images/homepage/logo.png"
+          alt="Kahani Korner Logo"
+          class="logo" />
+      </a>
+    </header>
+
+    <h1 id="story-title"></h1>
+
+    <div class="container">
+      <div id="book-cover" class="book-placeholder"></div>
+
+      <div class="level-picker" id="level-picker"></div>
+
+      <div class="button-container" id="button-container"></div>
+    </div>
+
+    <!--
+      ┌──────────────────────────────────────────────────────────────────────┐
+      │  ISSUE CONFIG — the single source of truth for this newspaper issue. │
+      │  Every QR game for this issue reads from this block.                 │
+      │  Must be valid JSON: no comments, no trailing commas.                │
+      │  New month: copy this folder, then edit only this block.            │
+      └──────────────────────────────────────────────────────────────────────┘
+    -->
+    <script type="application/json" id="issue-config">
+      {
+        "issue": {
+          "id": "1226dec",
+          "monthYear": "December 2026",
+          "vol": 2,
+          "no": 12,
+          "title": "Ab Meri Baari Hai",
+          "coverImage": "./assets/images/bookcover.webp"
+        },
+        "story": {
+          "title": "Ab Meri Baari Hai",
+          "lines": [
+            {
+              "id": "line-1",
+              "romanUrdu": "Sara pumpkin spice latte le kar ghar aayi to Ami laal gajrein kaddu kash kar rahi thin.",
+              "urdu": "سارہ پمپکن اسپائس لاٹے لے کر گھر آئی تو امی لال گاجریں کدوکش کر رہی تھیں۔",
+              "english": "When Sara came home with a pumpkin spice latte, Ami was grating red carrots."
+            },
+            {
+              "id": "line-2",
+              "romanUrdu": "Us ne apna cup mez par rakha aur gajar ka aik tukra utha liya.",
+              "urdu": "اس نے اپنا کپ میز پر رکھا اور گاجر کا ایک ٹکڑا اٹھا لیا۔",
+              "english": "She put her cup on the table and picked up a piece of carrot."
+            },
+            {
+              "id": "line-3",
+              "romanUrdu": "Ami, abhi to pankha chal raha hai.",
+              "urdu": "امی، ابھی تو پنکھا چل رہا ہے۔",
+              "english": "Ami, the fan is still on."
+            },
+            {
+              "id": "line-4",
+              "romanUrdu": "Aap ne halwa banana bhi shuru kar diya?",
+              "urdu": "آپ نے حلوہ بنانا بھی شروع کر دیا؟",
+              "english": "You've already started making halwa?"
+            },
+            {
+              "id": "line-5",
+              "romanUrdu": "Ami ne uske cup ki taraf dekha.",
+              "urdu": "امی نے اس کے کپ کی طرف دیکھا۔",
+              "english": "Ami looked at her cup."
+            },
+            {
+              "id": "line-6",
+              "romanUrdu": "Aur yeh pumpkin spice latte tum ne kis khushi mein liya hai?",
+              "urdu": "اور یہ پمپکن اسپائس لاٹے تم نے کس خوشی میں لیا ہے؟",
+              "english": "And what's the occasion for this pumpkin spice latte?"
+            },
+            {
+              "id": "line-7",
+              "romanUrdu": "Aaj Zara ka phone aaya tha.",
+              "urdu": "آج زارا کا فون آیا تھا۔",
+              "english": "Zara called today."
+            },
+            {
+              "id": "line-8",
+              "romanUrdu": "Us ne kaha, 'Aaj latte meri taraf se.'",
+              "urdu": "اس نے کہا، ’آج لاٹے میری طرف سے۔‘",
+              "english": "She said, 'Lattes are on me today.'"
+            },
+            {
+              "id": "line-9",
+              "romanUrdu": "Har saal pehla cup hum donon saath peeti hain.",
+              "urdu": "ہر سال پہلا کپ ہم دونوں ساتھ پیتی ہیں۔",
+              "english": "Every year, the two of us have our first cup together."
+            },
+            {
+              "id": "line-10",
+              "romanUrdu": "Acha, tumhein Zara ka phone aa gaya aur mujhe bazaar mein laal gajrein mil gayin.",
+              "urdu": "اچھا، تمہیں زارا کا فون آ گیا اور مجھے بازار میں لال گاجریں مل گئیں۔",
+              "english": "Well, you got a call from Zara, and I found red carrots at the market."
+            },
+            {
+              "id": "line-11",
+              "romanUrdu": "Ab batao, main kyun intizaar karoon?",
+              "urdu": "اب بتاؤ، میں کیوں انتظار کروں؟",
+              "english": "So tell me, why should I wait?"
+            },
+            {
+              "id": "line-12",
+              "romanUrdu": "Sara hans pari.",
+              "urdu": "سارہ ہنس پڑی۔",
+              "english": "Sara burst out laughing."
+            },
+            {
+              "id": "line-13",
+              "romanUrdu": "Ami, jab aap chhoti thin to sardiyon ka pehla halwa kis ke saath khaati thin?",
+              "urdu": "امی، جب آپ چھوٹی تھیں تو سردیوں کا پہلا حلوہ کس کے ساتھ کھاتی تھیں؟",
+              "english": "Ami, when you were little, who did you eat the first halwa of winter with?"
+            },
+            {
+              "id": "line-14",
+              "romanUrdu": "Tumhari khala ke saath.",
+              "urdu": "تمہاری خالہ کے ساتھ۔",
+              "english": "With your khala."
+            },
+            {
+              "id": "line-15",
+              "romanUrdu": "Sardiyon mein hum donon dhoop mein baith kar gajrein kaddu kash kartay thay.",
+              "urdu": "سردیوں میں ہم دونوں دھوپ میں بیٹھ کر گاجریں کدوکش کرتے تھے۔",
+              "english": "In winter, the two of us would sit in the sun and grate carrots."
+            },
+            {
+              "id": "line-16",
+              "romanUrdu": "Woh chupke se apne hissay ki gajrein meri taraf sarkaati rehti thi.",
+              "urdu": "وہ چپکے سے اپنے حصے کی گاجریں میری طرف سرکاتی رہتی تھی۔",
+              "english": "She would keep quietly sliding the carrots from her share over to me."
+            },
+            {
+              "id": "line-17",
+              "romanUrdu": "Usay lagta tha mujhe pata hi nahin chalta.",
+              "urdu": "اسے لگتا تھا مجھے پتا ہی نہیں چلتا۔",
+              "english": "She thought I never noticed."
+            },
+            {
+              "id": "line-18",
+              "romanUrdu": "Ami ne bhi aakhri do gajrein Sara ki taraf sarka din.",
+              "urdu": "امی نے بھی آخری دو گاجریں سارہ کی طرف سرکا دیں۔",
+              "english": "Ami slid the last two carrots over to Sara too."
+            },
+            {
+              "id": "line-19",
+              "romanUrdu": "Sara ne unhein dekha.",
+              "urdu": "سارہ نے انہیں دیکھا۔",
+              "english": "Sara looked at them."
+            },
+            {
+              "id": "line-20",
+              "romanUrdu": "Acha, to yeh aap ne Khala se seekha hai!",
+              "urdu": "اچھا، تو یہ آپ نے خالہ سے سیکھا ہے!",
+              "english": "Oh, so you learned this from Khala!"
+            },
+            {
+              "id": "line-21",
+              "romanUrdu": "Jab halwa tayyar hua to Sara ne aik chamach chakh kar kaha.",
+              "urdu": "جب حلوہ تیار ہوا تو سارہ نے ایک چمچ چکھ کر کہا۔",
+              "english": "When the halwa was ready, Sara tasted a spoonful and said:"
+            },
+            {
+              "id": "line-22",
+              "romanUrdu": "Zara kehti hai us ne kabhi gajar ka halwa nahin khaaya.",
+              "urdu": "زارا کہتی ہے اس نے کبھی گاجر کا حلوہ نہیں کھایا۔",
+              "english": "Zara says she has never had gajar ka halwa."
+            },
+            {
+              "id": "line-23",
+              "romanUrdu": "Uske liye thora sa le jaaon?",
+              "urdu": "اس کے لیے تھوڑا سا لے جاؤں؟",
+              "english": "Can I take a little for her?"
+            },
+            {
+              "id": "line-24",
+              "romanUrdu": "Ami ne chhota dabba wapas almaari mein rakh diya aur bara dabba nikaal liya.",
+              "urdu": "امی نے چھوٹا ڈبہ واپس الماری میں رکھ دیا اور بڑا ڈبہ نکال لیا۔",
+              "english": "Ami put the small container back in the cupboard and took out the big one."
+            },
+            {
+              "id": "line-25",
+              "romanUrdu": "Usay kehna, aglay saal pehla latte peene ke baad seedha yahan aaye.",
+              "urdu": "اسے کہنا، اگلے سال پہلا لاٹے پینے کے بعد سیدھا یہاں آئے۔",
+              "english": "Tell her that next year, after her first latte, she should come straight here."
+            },
+            {
+              "id": "line-26",
+              "romanUrdu": "Sara ne dabba bhar kar upar pista chhirka.",
+              "urdu": "سارہ نے ڈبہ بھر کر اوپر پستہ چھڑکا۔",
+              "english": "Sara filled the container and sprinkled pistachios on top."
+            },
+            {
+              "id": "line-27",
+              "romanUrdu": "Phir us ne Zara ko likha.",
+              "urdu": "پھر اس نے زارا کو لکھا۔",
+              "english": "Then she texted Zara."
+            },
+            {
+              "id": "line-28",
+              "romanUrdu": "Ghar par ho?",
+              "urdu": "گھر پر ہو؟",
+              "english": "Are you home?"
+            },
+            {
+              "id": "line-29",
+              "romanUrdu": "Main halwa le kar aa rahi hoon.",
+              "urdu": "میں حلوہ لے کر آ رہی ہوں۔",
+              "english": "I'm bringing halwa over."
+            },
+            {
+              "id": "line-30",
+              "romanUrdu": "Ab meri baari hai.",
+              "urdu": "اب میری باری ہے۔",
+              "english": "Now it's my turn."
+            }
+          ]
+        },
+        "vocabulary": {
+          "words": [
+            "gajar",
+            "halwa",
+            "dabba",
+            "pankha",
+            "mez",
+            "chamach",
+            "almaari",
+            "pista",
+            "ghar",
+            "tukra",
+            "bazaar",
+            "dhoop",
+            "rakha",
+            "dekha",
+            "chhirka",
+            "khaaya",
+            "peeti",
+            "sarkaati",
+            "likha",
+            "laal",
+            "chhota",
+            "bara",
+            "tayyar",
+            "aakhri",
+            "thora",
+            "pehla",
+            "seedha",
+            "upar",
+            "wapas",
+            "aglay",
+            "sardiyon",
+            "saal",
+            "hissay",
+            "utha liya",
+            "nikaal liya",
+            "hans pari",
+            "chupke se",
+            "seekha",
+            "intizaar",
+            "baari"
+          ]
+        },
+        "activityAnswerKeys": [],
+        "games": {
+          "audioNewsletter": {
+            "enabled": true,
+            "game": {
+              "title": "Ab Meri Baari Hai",
+              "audioBase": "./assets/audio/",
+              "pages": [
+                {
+                  "heading": "Story Time",
+                  "tag": "Main Story",
+                  "tagClass": "story",
+                  "sections": [
+                    {
+                      "audio": "story.mp3",
+                      "title": "Ab Meri Baari Hai",
+                      "sub": "This Month's Story"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "fillTheKahani": {
+            "enabled": true,
+            "game": {
+              "title": "Ab Meri Baari Hai",
+              "subtitle": "Fill in missing words from this month's kahani.",
+              "story": {
+                "title": "Ab Meri Baari Hai",
+                "lines": [
+                  {
+                    "id": "line-1",
+                    "romanUrdu": "Sara pumpkin spice latte le kar ghar aayi to Ami laal gajrein kaddu kash kar rahi thin.",
+                    "urdu": "سارہ پمپکن اسپائس لاٹے لے کر گھر آئی تو امی لال گاجریں کدوکش کر رہی تھیں۔",
+                    "english": "When Sara came home with a pumpkin spice latte, Ami was grating red carrots."
+                  },
+                  {
+                    "id": "line-2",
+                    "romanUrdu": "Us ne apna cup mez par rakha aur gajar ka aik tukra utha liya.",
+                    "urdu": "اس نے اپنا کپ میز پر رکھا اور گاجر کا ایک ٹکڑا اٹھا لیا۔",
+                    "english": "She put her cup on the table and picked up a piece of carrot."
+                  },
+                  {
+                    "id": "line-3",
+                    "romanUrdu": "Ami, abhi to pankha chal raha hai.",
+                    "urdu": "امی، ابھی تو پنکھا چل رہا ہے۔",
+                    "english": "Ami, the fan is still on."
+                  },
+                  {
+                    "id": "line-4",
+                    "romanUrdu": "Aap ne halwa banana bhi shuru kar diya?",
+                    "urdu": "آپ نے حلوہ بنانا بھی شروع کر دیا؟",
+                    "english": "You've already started making halwa?"
+                  },
+                  {
+                    "id": "line-5",
+                    "romanUrdu": "Ami ne uske cup ki taraf dekha.",
+                    "urdu": "امی نے اس کے کپ کی طرف دیکھا۔",
+                    "english": "Ami looked at her cup."
+                  },
+                  {
+                    "id": "line-6",
+                    "romanUrdu": "Aur yeh pumpkin spice latte tum ne kis khushi mein liya hai?",
+                    "urdu": "اور یہ پمپکن اسپائس لاٹے تم نے کس خوشی میں لیا ہے؟",
+                    "english": "And what's the occasion for this pumpkin spice latte?"
+                  },
+                  {
+                    "id": "line-7",
+                    "romanUrdu": "Aaj Zara ka phone aaya tha.",
+                    "urdu": "آج زارا کا فون آیا تھا۔",
+                    "english": "Zara called today."
+                  },
+                  {
+                    "id": "line-8",
+                    "romanUrdu": "Us ne kaha, 'Aaj latte meri taraf se.'",
+                    "urdu": "اس نے کہا، ’آج لاٹے میری طرف سے۔‘",
+                    "english": "She said, 'Lattes are on me today.'"
+                  },
+                  {
+                    "id": "line-9",
+                    "romanUrdu": "Har saal pehla cup hum donon saath peeti hain.",
+                    "urdu": "ہر سال پہلا کپ ہم دونوں ساتھ پیتی ہیں۔",
+                    "english": "Every year, the two of us have our first cup together."
+                  },
+                  {
+                    "id": "line-10",
+                    "romanUrdu": "Acha, tumhein Zara ka phone aa gaya aur mujhe bazaar mein laal gajrein mil gayin.",
+                    "urdu": "اچھا، تمہیں زارا کا فون آ گیا اور مجھے بازار میں لال گاجریں مل گئیں۔",
+                    "english": "Well, you got a call from Zara, and I found red carrots at the market."
+                  },
+                  {
+                    "id": "line-11",
+                    "romanUrdu": "Ab batao, main kyun intizaar karoon?",
+                    "urdu": "اب بتاؤ، میں کیوں انتظار کروں؟",
+                    "english": "So tell me, why should I wait?"
+                  },
+                  {
+                    "id": "line-12",
+                    "romanUrdu": "Sara hans pari.",
+                    "urdu": "سارہ ہنس پڑی۔",
+                    "english": "Sara burst out laughing."
+                  },
+                  {
+                    "id": "line-13",
+                    "romanUrdu": "Ami, jab aap chhoti thin to sardiyon ka pehla halwa kis ke saath khaati thin?",
+                    "urdu": "امی، جب آپ چھوٹی تھیں تو سردیوں کا پہلا حلوہ کس کے ساتھ کھاتی تھیں؟",
+                    "english": "Ami, when you were little, who did you eat the first halwa of winter with?"
+                  },
+                  {
+                    "id": "line-14",
+                    "romanUrdu": "Tumhari khala ke saath.",
+                    "urdu": "تمہاری خالہ کے ساتھ۔",
+                    "english": "With your khala."
+                  },
+                  {
+                    "id": "line-15",
+                    "romanUrdu": "Sardiyon mein hum donon dhoop mein baith kar gajrein kaddu kash kartay thay.",
+                    "urdu": "سردیوں میں ہم دونوں دھوپ میں بیٹھ کر گاجریں کدوکش کرتے تھے۔",
+                    "english": "In winter, the two of us would sit in the sun and grate carrots."
+                  },
+                  {
+                    "id": "line-16",
+                    "romanUrdu": "Woh chupke se apne hissay ki gajrein meri taraf sarkaati rehti thi.",
+                    "urdu": "وہ چپکے سے اپنے حصے کی گاجریں میری طرف سرکاتی رہتی تھی۔",
+                    "english": "She would keep quietly sliding the carrots from her share over to me."
+                  },
+                  {
+                    "id": "line-17",
+                    "romanUrdu": "Usay lagta tha mujhe pata hi nahin chalta.",
+                    "urdu": "اسے لگتا تھا مجھے پتا ہی نہیں چلتا۔",
+                    "english": "She thought I never noticed."
+                  },
+                  {
+                    "id": "line-18",
+                    "romanUrdu": "Ami ne bhi aakhri do gajrein Sara ki taraf sarka din.",
+                    "urdu": "امی نے بھی آخری دو گاجریں سارہ کی طرف سرکا دیں۔",
+                    "english": "Ami slid the last two carrots over to Sara too."
+                  },
+                  {
+                    "id": "line-19",
+                    "romanUrdu": "Sara ne unhein dekha.",
+                    "urdu": "سارہ نے انہیں دیکھا۔",
+                    "english": "Sara looked at them."
+                  },
+                  {
+                    "id": "line-20",
+                    "romanUrdu": "Acha, to yeh aap ne Khala se seekha hai!",
+                    "urdu": "اچھا، تو یہ آپ نے خالہ سے سیکھا ہے!",
+                    "english": "Oh, so you learned this from Khala!"
+                  },
+                  {
+                    "id": "line-21",
+                    "romanUrdu": "Jab halwa tayyar hua to Sara ne aik chamach chakh kar kaha.",
+                    "urdu": "جب حلوہ تیار ہوا تو سارہ نے ایک چمچ چکھ کر کہا۔",
+                    "english": "When the halwa was ready, Sara tasted a spoonful and said:"
+                  },
+                  {
+                    "id": "line-22",
+                    "romanUrdu": "Zara kehti hai us ne kabhi gajar ka halwa nahin khaaya.",
+                    "urdu": "زارا کہتی ہے اس نے کبھی گاجر کا حلوہ نہیں کھایا۔",
+                    "english": "Zara says she has never had gajar ka halwa."
+                  },
+                  {
+                    "id": "line-23",
+                    "romanUrdu": "Uske liye thora sa le jaaon?",
+                    "urdu": "اس کے لیے تھوڑا سا لے جاؤں؟",
+                    "english": "Can I take a little for her?"
+                  },
+                  {
+                    "id": "line-24",
+                    "romanUrdu": "Ami ne chhota dabba wapas almaari mein rakh diya aur bara dabba nikaal liya.",
+                    "urdu": "امی نے چھوٹا ڈبہ واپس الماری میں رکھ دیا اور بڑا ڈبہ نکال لیا۔",
+                    "english": "Ami put the small container back in the cupboard and took out the big one."
+                  },
+                  {
+                    "id": "line-25",
+                    "romanUrdu": "Usay kehna, aglay saal pehla latte peene ke baad seedha yahan aaye.",
+                    "urdu": "اسے کہنا، اگلے سال پہلا لاٹے پینے کے بعد سیدھا یہاں آئے۔",
+                    "english": "Tell her that next year, after her first latte, she should come straight here."
+                  },
+                  {
+                    "id": "line-26",
+                    "romanUrdu": "Sara ne dabba bhar kar upar pista chhirka.",
+                    "urdu": "سارہ نے ڈبہ بھر کر اوپر پستہ چھڑکا۔",
+                    "english": "Sara filled the container and sprinkled pistachios on top."
+                  },
+                  {
+                    "id": "line-27",
+                    "romanUrdu": "Phir us ne Zara ko likha.",
+                    "urdu": "پھر اس نے زارا کو لکھا۔",
+                    "english": "Then she texted Zara."
+                  },
+                  {
+                    "id": "line-28",
+                    "romanUrdu": "Ghar par ho?",
+                    "urdu": "گھر پر ہو؟",
+                    "english": "Are you home?"
+                  },
+                  {
+                    "id": "line-29",
+                    "romanUrdu": "Main halwa le kar aa rahi hoon.",
+                    "urdu": "میں حلوہ لے کر آ رہی ہوں۔",
+                    "english": "I'm bringing halwa over."
+                  },
+                  {
+                    "id": "line-30",
+                    "romanUrdu": "Ab meri baari hai.",
+                    "urdu": "اب میری باری ہے۔",
+                    "english": "Now it's my turn."
+                  }
+                ]
+              },
+              "questions": [
+                {
+                  "id": "dec26-l1-1",
+                  "level": 1,
+                  "sourceLineIds": [
+                    "line-2"
+                  ],
+                  "missingWords": [
+                    "mez"
+                  ],
+                  "romanUrdu": "Us ne apna cup ___ par rakha aur gajar ka aik tukra utha liya.",
+                  "urdu": "اس نے اپنا کپ ___ پر رکھا اور گاجر کا ایک ٹکڑا اٹھا لیا۔",
+                  "english": "She put her cup on the table and picked up a piece of carrot.",
+                  "completedRomanUrdu": "Us ne apna cup mez par rakha aur gajar ka aik tukra utha liya.",
+                  "completedUrdu": "اس نے اپنا کپ میز پر رکھا اور گاجر کا ایک ٹکڑا اٹھا لیا۔",
+                  "completedEnglish": "She put her cup on the table and picked up a piece of carrot.",
+                  "choices": [
+                    {
+                      "value": "mez",
+                      "romanUrdu": "mez",
+                      "urdu": "میز",
+                      "english": "table"
+                    },
+                    {
+                      "value": "almaari",
+                      "romanUrdu": "almaari",
+                      "urdu": "الماری",
+                      "english": "cupboard"
+                    },
+                    {
+                      "value": "dabba",
+                      "romanUrdu": "dabba",
+                      "urdu": "ڈبہ",
+                      "english": "container"
+                    }
+                  ],
+                  "answer": [
+                    "mez"
+                  ]
+                },
+                {
+                  "id": "dec26-l1-2",
+                  "level": 1,
+                  "sourceLineIds": [
+                    "line-26"
+                  ],
+                  "missingWords": [
+                    "pista"
+                  ],
+                  "romanUrdu": "Sara ne dabba bhar kar upar ___ chhirka.",
+                  "urdu": "سارہ نے ڈبہ بھر کر اوپر ___ چھڑکا۔",
+                  "english": "Sara filled the container and sprinkled pistachios on top.",
+                  "completedRomanUrdu": "Sara ne dabba bhar kar upar pista chhirka.",
+                  "completedUrdu": "سارہ نے ڈبہ بھر کر اوپر پستہ چھڑکا۔",
+                  "completedEnglish": "Sara filled the container and sprinkled pistachios on top.",
+                  "choices": [
+                    {
+                      "value": "pista",
+                      "romanUrdu": "pista",
+                      "urdu": "پستہ",
+                      "english": "pistachio"
+                    },
+                    {
+                      "value": "halwa",
+                      "romanUrdu": "halwa",
+                      "urdu": "حلوہ",
+                      "english": "sweet pudding"
+                    },
+                    {
+                      "value": "gajar",
+                      "romanUrdu": "gajar",
+                      "urdu": "گاجر",
+                      "english": "carrot"
+                    }
+                  ],
+                  "answer": [
+                    "pista"
+                  ]
+                },
+                {
+                  "id": "dec26-l1-3",
+                  "level": 1,
+                  "sourceLineIds": [
+                    "line-30"
+                  ],
+                  "missingWords": [
+                    "baari"
+                  ],
+                  "romanUrdu": "Ab meri ___ hai.",
+                  "urdu": "اب میری ___ ہے۔",
+                  "english": "Now it's my turn.",
+                  "completedRomanUrdu": "Ab meri baari hai.",
+                  "completedUrdu": "اب میری باری ہے۔",
+                  "completedEnglish": "Now it's my turn.",
+                  "choices": [
+                    {
+                      "value": "baari",
+                      "romanUrdu": "baari",
+                      "urdu": "باری",
+                      "english": "turn"
+                    },
+                    {
+                      "value": "tukra",
+                      "romanUrdu": "tukra",
+                      "urdu": "ٹکڑا",
+                      "english": "piece"
+                    },
+                    {
+                      "value": "chamach",
+                      "romanUrdu": "chamach",
+                      "urdu": "چمچ",
+                      "english": "spoon"
+                    }
+                  ],
+                  "answer": [
+                    "baari"
+                  ]
+                },
+                {
+                  "id": "dec26-l2-1",
+                  "level": 2,
+                  "sourceLineIds": [
+                    "line-24"
+                  ],
+                  "missingWords": [
+                    "chhota",
+                    "bara"
+                  ],
+                  "romanUrdu": "Ami ne ___ dabba wapas almaari mein rakh diya aur ___ dabba nikaal liya.",
+                  "urdu": "امی نے ___ ڈبہ واپس الماری میں رکھ دیا اور ___ ڈبہ نکال لیا۔",
+                  "english": "Ami put the small container back in the cupboard and took out the big one.",
+                  "completedRomanUrdu": "Ami ne chhota dabba wapas almaari mein rakh diya aur bara dabba nikaal liya.",
+                  "completedUrdu": "امی نے چھوٹا ڈبہ واپس الماری میں رکھ دیا اور بڑا ڈبہ نکال لیا۔",
+                  "completedEnglish": "Ami put the small container back in the cupboard and took out the big one.",
+                  "choices": [
+                    {
+                      "value": "chhota",
+                      "romanUrdu": "chhota",
+                      "urdu": "چھوٹا",
+                      "english": "small"
+                    },
+                    {
+                      "value": "bara",
+                      "romanUrdu": "bara",
+                      "urdu": "بڑا",
+                      "english": "big"
+                    },
+                    {
+                      "value": "laal",
+                      "romanUrdu": "laal",
+                      "urdu": "لال",
+                      "english": "red"
+                    },
+                    {
+                      "value": "seedha",
+                      "romanUrdu": "seedha",
+                      "urdu": "سیدھا",
+                      "english": "straight"
+                    }
+                  ],
+                  "answer": [
+                    "chhota",
+                    "bara"
+                  ]
+                },
+                {
+                  "id": "dec26-l2-2",
+                  "level": 2,
+                  "sourceLineIds": [
+                    "line-10"
+                  ],
+                  "missingWords": [
+                    "bazaar",
+                    "laal"
+                  ],
+                  "romanUrdu": "Acha, tumhein Zara ka phone aa gaya aur mujhe ___ mein ___ gajrein mil gayin.",
+                  "urdu": "اچھا، تمہیں زارا کا فون آ گیا اور مجھے ___ میں ___ گاجریں مل گئیں۔",
+                  "english": "Well, you got a call from Zara, and I found red carrots at the market.",
+                  "completedRomanUrdu": "Acha, tumhein Zara ka phone aa gaya aur mujhe bazaar mein laal gajrein mil gayin.",
+                  "completedUrdu": "اچھا، تمہیں زارا کا فون آ گیا اور مجھے بازار میں لال گاجریں مل گئیں۔",
+                  "completedEnglish": "Well, you got a call from Zara, and I found red carrots at the market.",
+                  "choices": [
+                    {
+                      "value": "bazaar",
+                      "romanUrdu": "bazaar",
+                      "urdu": "بازار",
+                      "english": "market"
+                    },
+                    {
+                      "value": "laal",
+                      "romanUrdu": "laal",
+                      "urdu": "لال",
+                      "english": "red"
+                    },
+                    {
+                      "value": "mez",
+                      "romanUrdu": "mez",
+                      "urdu": "میز",
+                      "english": "table"
+                    },
+                    {
+                      "value": "bara",
+                      "romanUrdu": "bara",
+                      "urdu": "بڑا",
+                      "english": "big"
+                    }
+                  ],
+                  "answer": [
+                    "bazaar",
+                    "laal"
+                  ]
+                },
+                {
+                  "id": "dec26-l3-1",
+                  "level": 3,
+                  "sourceLineIds": [
+                    "line-16"
+                  ],
+                  "missingWords": [
+                    "chupke se",
+                    "hissay",
+                    "sarkaati"
+                  ],
+                  "romanUrdu": "Woh ___ apne ___ ki gajrein meri taraf ___ rehti thi.",
+                  "urdu": "وہ ___ اپنے ___ کی گاجریں میری طرف ___ رہتی تھی۔",
+                  "english": "She would keep quietly sliding the carrots from her share over to me.",
+                  "completedRomanUrdu": "Woh chupke se apne hissay ki gajrein meri taraf sarkaati rehti thi.",
+                  "completedUrdu": "وہ چپکے سے اپنے حصے کی گاجریں میری طرف سرکاتی رہتی تھی۔",
+                  "completedEnglish": "She would keep quietly sliding the carrots from her share over to me.",
+                  "choices": [
+                    {
+                      "value": "chupke se",
+                      "romanUrdu": "chupke se",
+                      "urdu": "چپکے سے",
+                      "english": "secretly"
+                    },
+                    {
+                      "value": "hissay",
+                      "romanUrdu": "hissay",
+                      "urdu": "حصے",
+                      "english": "share"
+                    },
+                    {
+                      "value": "sarkaati",
+                      "romanUrdu": "sarkaati",
+                      "urdu": "سرکاتی",
+                      "english": "slides"
+                    },
+                    {
+                      "value": "chhirka",
+                      "romanUrdu": "chhirka",
+                      "urdu": "چھڑکا",
+                      "english": "sprinkled"
+                    },
+                    {
+                      "value": "dhoop",
+                      "romanUrdu": "dhoop",
+                      "urdu": "دھوپ",
+                      "english": "sunlight"
+                    }
+                  ],
+                  "answer": [
+                    "chupke se",
+                    "hissay",
+                    "sarkaati"
+                  ]
+                },
+                {
+                  "id": "dec26-l4-1",
+                  "level": 4,
+                  "sourceLineIds": [
+                    "line-24",
+                    "line-25"
+                  ],
+                  "missingWords": [
+                    "almaari",
+                    "nikaal liya",
+                    "aglay",
+                    "seedha"
+                  ],
+                  "romanUrdu": "Ami ne chhota dabba wapas ___ mein rakh diya aur bara dabba ___. Usay kehna, ___ saal pehla latte peene ke baad ___ yahan aaye.",
+                  "urdu": "امی نے چھوٹا ڈبہ واپس ___ میں رکھ دیا اور بڑا ڈبہ ___۔ اسے کہنا، ___ سال پہلا لاٹے پینے کے بعد ___ یہاں آئے۔",
+                  "english": "Ami put the small container back in the cupboard and took out the big one. Tell her that next year, after her first latte, she should come straight here.",
+                  "completedRomanUrdu": "Ami ne chhota dabba wapas almaari mein rakh diya aur bara dabba nikaal liya. Usay kehna, aglay saal pehla latte peene ke baad seedha yahan aaye.",
+                  "completedUrdu": "امی نے چھوٹا ڈبہ واپس الماری میں رکھ دیا اور بڑا ڈبہ نکال لیا۔ اسے کہنا، اگلے سال پہلا لاٹے پینے کے بعد سیدھا یہاں آئے۔",
+                  "completedEnglish": "Ami put the small container back in the cupboard and took out the big one. Tell her that next year, after her first latte, she should come straight here.",
+                  "choices": [
+                    {
+                      "value": "almaari",
+                      "romanUrdu": "almaari",
+                      "urdu": "الماری",
+                      "english": "cupboard"
+                    },
+                    {
+                      "value": "nikaal liya",
+                      "romanUrdu": "nikaal liya",
+                      "urdu": "نکال لیا",
+                      "english": "took out"
+                    },
+                    {
+                      "value": "aglay",
+                      "romanUrdu": "aglay",
+                      "urdu": "اگلے",
+                      "english": "next"
+                    },
+                    {
+                      "value": "seedha",
+                      "romanUrdu": "seedha",
+                      "urdu": "سیدھا",
+                      "english": "straight"
+                    },
+                    {
+                      "value": "wapas",
+                      "romanUrdu": "wapas",
+                      "urdu": "واپس",
+                      "english": "back"
+                    },
+                    {
+                      "value": "dabba",
+                      "romanUrdu": "dabba",
+                      "urdu": "ڈبہ",
+                      "english": "container"
+                    }
+                  ],
+                  "answer": [
+                    "almaari",
+                    "nikaal liya",
+                    "aglay",
+                    "seedha"
+                  ]
+                }
+              ]
+            }
+          },
+          "flashcards": {
+            "enabled": true
+          },
+          "quiz": {
+            "enabled": true
+          },
+          "matching": {
+            "enabled": true
+          },
+          "riddles": {
+            "enabled": true
+          },
+          "memory": {
+            "enabled": true
+          },
+          "wordsearch": {
+            "enabled": true
+          },
+          "speedgrid": {
+            "enabled": true
+          },
+          "fallingwords": {
+            "enabled": true
+          }
+        }
+      }
+    </script>
+
+    <script src="/qr/assets/js/issue-loader.js"></script>
+    <script type="module" src="/qr/assets/js/index.js"></script>
+
+    <script>
+      const iconSrc = "https://img.icons8.com/color/96/like--v1.png";
+
+      for (let i = 0; i < 15; i++) {
+        const icon = document.createElement("img");
+        icon.src = iconSrc;
+        icon.classList.add("heart");
+        icon.style.left = Math.random() * 100 + "vw";
+        icon.style.animationDelay = Math.random() * 10 + "s";
+        icon.style.width = (16 + Math.random() * 10).toFixed(2) + "px";
+        icon.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + "s";
+        document.body.appendChild(icon);
+      }
+    </script>
+  </body>
+</html>
