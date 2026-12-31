@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Microsoft Analytics tag to track analytics -->
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "tp6dow982y");
+    </script>
+
+    <!-- Google tag -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-N97Z02BGG4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-N97Z02BGG4");
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">Kahani Korner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&family=Authentic+Sans:wght@400;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="/qr/assets/css/index.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="https://kahanikorner.com/">
+        <img
+          src="/assets/images/homepage/logo.png"
+          alt="Kahani Korner Logo"
+          class="logo" />
+      </a>
+    </header>
+
+    <h1 id="story-title"></h1>
+
+    <div class="container">
+      <div id="book-cover" class="book-placeholder"></div>
+
+      <div class="level-picker" id="level-picker"></div>
+
+      <div class="button-container" id="button-container"></div>
+    </div>
+
+    <!--
+      ┌──────────────────────────────────────────────────────────────────────┐
+      │  ISSUE CONFIG — the single source of truth for this newspaper issue. │
+      │  Every QR game for this issue reads from this block.                 │
+      │  Must be valid JSON: no comments, no trailing commas.                │
+      │  New month: copy this folder, then edit only this block.            │
+      └──────────────────────────────────────────────────────────────────────┘
+    -->
+    <script type="application/json" id="issue-config">
+      {
+        "issue": {
+          "id": "0127jan",
+          "monthYear": "January 2027",
+          "vol": 3,
+          "no": 1,
+          "title": "Aakhri Dhol Wala",
+          "coverImage": "./assets/images/bookcover.webp"
+        },
+        "story": {
+          "title": "Aakhri Dhol Wala",
+          "lines": [
+            {
+              "id": "line-1",
+              "romanUrdu": "Chaalees saal se Baba Karam Ramadan ki har raat dhol baja kar poore mohallay ko sehri ke liye jagaatay thay.",
+              "urdu": "چالیس سال سے بابا کرم رمضان کی ہر رات ڈھول بجا کر پورے محلے کو سحری کے لیے جگاتے تھے۔",
+              "english": "For forty years, on every night of Ramadan, Baba Karam had played his dhol to wake the whole neighborhood for sehri."
+            },
+            {
+              "id": "line-2",
+              "romanUrdu": "Is saal Ramadan se aik din pehle woh chai peene baithay to saath wali mez par Hamza apne dost se keh raha tha, 'Main ne phone par paanch alarm laga diye hain.'",
+              "urdu": "اس سال رمضان سے ایک دن پہلے وہ چائے پینے بیٹھے تو ساتھ والی میز پر حمزہ اپنے دوست سے کہہ رہا تھا، ’میں نے فون پر پانچ الارم لگا دیے ہیں۔‘",
+              "english": "This year, one day before Ramadan, he had just sat down for chai when he heard Hamza at the next table telling his friend, 'I've set five alarms on my phone.'"
+            },
+            {
+              "id": "line-3",
+              "romanUrdu": "Ab sehri miss nahin hogi.",
+              "urdu": "اب سحری مس نہیں ہوگی۔",
+              "english": "I won't miss sehri now."
+            },
+            {
+              "id": "line-4",
+              "romanUrdu": "Baba Karam ne ghar aa kar dhol par purani chaadar daali aur usay sandook ke upar rakh diya.",
+              "urdu": "بابا کرم نے گھر آ کر ڈھول پر پرانی چادر ڈالی اور اسے صندوق کے اوپر رکھ دیا۔",
+              "english": "Baba Karam went home, put an old sheet over the dhol and set it on top of the trunk."
+            },
+            {
+              "id": "line-5",
+              "romanUrdu": "'Ab sab ke paas phone hai,' unhon ne ahista se kaha.",
+              "urdu": "’اب سب کے پاس فون ہے،‘ انہوں نے آہستہ سے کہا۔",
+              "english": "'Everyone has a phone now,' he said quietly."
+            },
+            {
+              "id": "line-6",
+              "romanUrdu": "Is saal main bhi aaraam karoonga.",
+              "urdu": "اس سال میں بھی آرام کروں گا۔",
+              "english": "This year, I'll rest too."
+            },
+            {
+              "id": "line-7",
+              "romanUrdu": "Pehli sehri ki raat unki aankh phir bhi usi waqt khul gayi.",
+              "urdu": "پہلی سحری کی رات ان کی آنکھ پھر بھی اسی وقت کھل گئی۔",
+              "english": "On the night of the first sehri, he still woke up at the very same time."
+            },
+            {
+              "id": "line-8",
+              "romanUrdu": "Woh charpai par letay rahay.",
+              "urdu": "وہ چارپائی پر لیٹے رہے۔",
+              "english": "He stayed lying on the charpai."
+            },
+            {
+              "id": "line-9",
+              "romanUrdu": "Kahin aik alarm baja aur foran band ho gaya.",
+              "urdu": "کہیں ایک الارم بجا اور فوراً بند ہو گیا۔",
+              "english": "Somewhere an alarm rang and was switched off at once."
+            },
+            {
+              "id": "line-10",
+              "romanUrdu": "Gali mein khamoshi thi.",
+              "urdu": "گلی میں خاموشی تھی۔",
+              "english": "The street was silent."
+            },
+            {
+              "id": "line-11",
+              "romanUrdu": "Unki ungliyan charpai ki lakri par khud hi dhol ki taal bajane lagin.",
+              "urdu": "ان کی انگلیاں چارپائی کی لکڑی پر خود ہی ڈھول کی تال بجانے لگیں۔",
+              "english": "On their own, his fingers began to play the rhythm of the dhol on the wood of the charpai."
+            },
+            {
+              "id": "line-12",
+              "romanUrdu": "Phir darwaze par khat khat hui.",
+              "urdu": "پھر دروازے پر کھٹ کھٹ ہوئی۔",
+              "english": "Then there was a knock, khat khat, at the door."
+            },
+            {
+              "id": "line-13",
+              "romanUrdu": "Bahar Hania garam paratha liye khari thi.",
+              "urdu": "باہر ہانیہ گرم پراٹھا لیے کھڑی تھی۔",
+              "english": "Outside stood Hania, holding a hot paratha."
+            },
+            {
+              "id": "line-14",
+              "romanUrdu": "Uske peechay Hamza aankhen mal raha tha.",
+              "urdu": "اس کے پیچھے حمزہ آنکھیں مل رہا تھا۔",
+              "english": "Behind her, Hamza was rubbing his eyes."
+            },
+            {
+              "id": "line-15",
+              "romanUrdu": "Hania ne poocha, 'Baba, aap theek hain?'",
+              "urdu": "ہانیہ نے پوچھا، ’بابا، آپ ٹھیک ہیں؟‘",
+              "english": "Hania asked, 'Baba, are you all right?'"
+            },
+            {
+              "id": "line-16",
+              "romanUrdu": "Alarm to baj gaya tha, lekin Dadi dastarkhan par nahin baith rahin.",
+              "urdu": "الارم تو بج گیا تھا، لیکن دادی دسترخوان پر نہیں بیٹھ رہیں۔",
+              "english": "The alarm did ring, but Dadi won't sit down at the dastarkhan."
+            },
+            {
+              "id": "line-17",
+              "romanUrdu": "Kehti hain, abhi dhol nahin baja.",
+              "urdu": "کہتی ہیں، ابھی ڈھول نہیں بجا۔",
+              "english": "She says the dhol hasn't played yet."
+            },
+            {
+              "id": "line-18",
+              "romanUrdu": "Baba Karam ne Hamza ki taraf dekha.",
+              "urdu": "بابا کرم نے حمزہ کی طرف دیکھا۔",
+              "english": "Baba Karam looked at Hamza."
+            },
+            {
+              "id": "line-19",
+              "romanUrdu": "Aur tumhare paanch alarm?",
+              "urdu": "اور تمہارے پانچ الارم؟",
+              "english": "And your five alarms?"
+            },
+            {
+              "id": "line-20",
+              "romanUrdu": "Hamza ne sar jhuka liya.",
+              "urdu": "حمزہ نے سر جھکا لیا۔",
+              "english": "Hamza hung his head."
+            },
+            {
+              "id": "line-21",
+              "romanUrdu": "Paanchon band kar ke phir so gaya tha.",
+              "urdu": "پانچوں بند کر کے پھر سو گیا تھا۔",
+              "english": "I turned off all five and went back to sleep."
+            },
+            {
+              "id": "line-22",
+              "romanUrdu": "Hania ki Dadi ne darwaza baja kar uthaya.",
+              "urdu": "ہانیہ کی دادی نے دروازہ بجا کر اٹھایا۔",
+              "english": "Hania's Dadi banged on the door and woke me up."
+            },
+            {
+              "id": "line-23",
+              "romanUrdu": "Baba Karam hans paray.",
+              "urdu": "بابا کرم ہنس پڑے۔",
+              "english": "Baba Karam burst out laughing."
+            },
+            {
+              "id": "line-24",
+              "romanUrdu": "Unhon ne dhol se chaadar hatayi aur usay kandhay par latka liya.",
+              "urdu": "انہوں نے ڈھول سے چادر ہٹائی اور اسے کندھے پر لٹکا لیا۔",
+              "english": "He took the sheet off the dhol and hung it on his shoulder."
+            },
+            {
+              "id": "line-25",
+              "romanUrdu": "Hamza phone ki light jala kar aagai chalne laga.",
+              "urdu": "حمزہ فون کی لائٹ جلا کر آگے چلنے لگا۔",
+              "english": "Hamza turned on his phone light and walked ahead."
+            },
+            {
+              "id": "line-26",
+              "romanUrdu": "Hania ke ghar ke neeche ruk kar Baba Karam ne dhol bajaya.",
+              "urdu": "ہانیہ کے گھر کے نیچے رک کر بابا کرم نے ڈھول بجایا۔",
+              "english": "Baba Karam stopped below Hania's house and played the dhol."
+            },
+            {
+              "id": "line-27",
+              "romanUrdu": "Dham dham!",
+              "urdu": "دھم دھم!",
+              "english": "Dham dham!"
+            },
+            {
+              "id": "line-28",
+              "romanUrdu": "Upar aik khirki khuli.",
+              "urdu": "اوپر ایک کھڑکی کھلی۔",
+              "english": "Up above, a window opened."
+            },
+            {
+              "id": "line-29",
+              "romanUrdu": "Dadi ne awaaz di, 'Baba Karam, aaj aap der se aaye hain!'",
+              "urdu": "دادی نے آواز دی، ’بابا کرم، آج آپ دیر سے آئے ہیں!‘",
+              "english": "Dadi called out, 'Baba Karam, you're late today!'"
+            },
+            {
+              "id": "line-30",
+              "romanUrdu": "Baba Karam muskuraye aur dhol aur zor se bajane lage.",
+              "urdu": "بابا کرم مسکرائے اور ڈھول اور زور سے بجانے لگے۔",
+              "english": "Baba Karam smiled and began to play the dhol even louder."
+            }
+          ]
+        },
+        "vocabulary": {
+          "words": [
+            "chai",
+            "ghar",
+            "darwaza",
+            "khirki",
+            "dhol",
+            "mez",
+            "paratha",
+            "charpai",
+            "chaadar",
+            "sandook",
+            "aankhen",
+            "ungliyan",
+            "kandhay",
+            "gali",
+            "mohallay",
+            "raat",
+            "dost",
+            "baithay",
+            "dekha",
+            "uthaya",
+            "bajaya",
+            "khuli",
+            "muskuraye",
+            "garam",
+            "purani",
+            "khari",
+            "upar",
+            "neeche",
+            "peechay",
+            "aagai",
+            "bahar",
+            "ahista",
+            "hans paray",
+            "poocha",
+            "jagaatay",
+            "sehri",
+            "awaaz",
+            "taal",
+            "khamoshi",
+            "aaraam"
+          ]
+        },
+        "activityAnswerKeys": [],
+        "games": {
+          "audioNewsletter": {
+            "enabled": true,
+            "game": {
+              "title": "Aakhri Dhol Wala",
+              "audioBase": "./assets/audio/",
+              "pages": [
+                {
+                  "heading": "Story Time",
+                  "tag": "Main Story",
+                  "tagClass": "story",
+                  "sections": [
+                    {
+                      "audio": "story.mp3",
+                      "title": "Aakhri Dhol Wala",
+                      "sub": "This Month's Story"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "fillTheKahani": {
+            "enabled": true,
+            "game": {
+              "title": "Aakhri Dhol Wala",
+              "subtitle": "Fill in missing words from this month's kahani.",
+              "story": {
+                "title": "Aakhri Dhol Wala",
+                "lines": [
+                  {
+                    "id": "line-1",
+                    "romanUrdu": "Chaalees saal se Baba Karam Ramadan ki har raat dhol baja kar poore mohallay ko sehri ke liye jagaatay thay.",
+                    "urdu": "چالیس سال سے بابا کرم رمضان کی ہر رات ڈھول بجا کر پورے محلے کو سحری کے لیے جگاتے تھے۔",
+                    "english": "For forty years, on every night of Ramadan, Baba Karam had played his dhol to wake the whole neighborhood for sehri."
+                  },
+                  {
+                    "id": "line-2",
+                    "romanUrdu": "Is saal Ramadan se aik din pehle woh chai peene baithay to saath wali mez par Hamza apne dost se keh raha tha, 'Main ne phone par paanch alarm laga diye hain.'",
+                    "urdu": "اس سال رمضان سے ایک دن پہلے وہ چائے پینے بیٹھے تو ساتھ والی میز پر حمزہ اپنے دوست سے کہہ رہا تھا، ’میں نے فون پر پانچ الارم لگا دیے ہیں۔‘",
+                    "english": "This year, one day before Ramadan, he had just sat down for chai when he heard Hamza at the next table telling his friend, 'I've set five alarms on my phone.'"
+                  },
+                  {
+                    "id": "line-3",
+                    "romanUrdu": "Ab sehri miss nahin hogi.",
+                    "urdu": "اب سحری مس نہیں ہوگی۔",
+                    "english": "I won't miss sehri now."
+                  },
+                  {
+                    "id": "line-4",
+                    "romanUrdu": "Baba Karam ne ghar aa kar dhol par purani chaadar daali aur usay sandook ke upar rakh diya.",
+                    "urdu": "بابا کرم نے گھر آ کر ڈھول پر پرانی چادر ڈالی اور اسے صندوق کے اوپر رکھ دیا۔",
+                    "english": "Baba Karam went home, put an old sheet over the dhol and set it on top of the trunk."
+                  },
+                  {
+                    "id": "line-5",
+                    "romanUrdu": "'Ab sab ke paas phone hai,' unhon ne ahista se kaha.",
+                    "urdu": "’اب سب کے پاس فون ہے،‘ انہوں نے آہستہ سے کہا۔",
+                    "english": "'Everyone has a phone now,' he said quietly."
+                  },
+                  {
+                    "id": "line-6",
+                    "romanUrdu": "Is saal main bhi aaraam karoonga.",
+                    "urdu": "اس سال میں بھی آرام کروں گا۔",
+                    "english": "This year, I'll rest too."
+                  },
+                  {
+                    "id": "line-7",
+                    "romanUrdu": "Pehli sehri ki raat unki aankh phir bhi usi waqt khul gayi.",
+                    "urdu": "پہلی سحری کی رات ان کی آنکھ پھر بھی اسی وقت کھل گئی۔",
+                    "english": "On the night of the first sehri, he still woke up at the very same time."
+                  },
+                  {
+                    "id": "line-8",
+                    "romanUrdu": "Woh charpai par letay rahay.",
+                    "urdu": "وہ چارپائی پر لیٹے رہے۔",
+                    "english": "He stayed lying on the charpai."
+                  },
+                  {
+                    "id": "line-9",
+                    "romanUrdu": "Kahin aik alarm baja aur foran band ho gaya.",
+                    "urdu": "کہیں ایک الارم بجا اور فوراً بند ہو گیا۔",
+                    "english": "Somewhere an alarm rang and was switched off at once."
+                  },
+                  {
+                    "id": "line-10",
+                    "romanUrdu": "Gali mein khamoshi thi.",
+                    "urdu": "گلی میں خاموشی تھی۔",
+                    "english": "The street was silent."
+                  },
+                  {
+                    "id": "line-11",
+                    "romanUrdu": "Unki ungliyan charpai ki lakri par khud hi dhol ki taal bajane lagin.",
+                    "urdu": "ان کی انگلیاں چارپائی کی لکڑی پر خود ہی ڈھول کی تال بجانے لگیں۔",
+                    "english": "On their own, his fingers began to play the rhythm of the dhol on the wood of the charpai."
+                  },
+                  {
+                    "id": "line-12",
+                    "romanUrdu": "Phir darwaze par khat khat hui.",
+                    "urdu": "پھر دروازے پر کھٹ کھٹ ہوئی۔",
+                    "english": "Then there was a knock, khat khat, at the door."
+                  },
+                  {
+                    "id": "line-13",
+                    "romanUrdu": "Bahar Hania garam paratha liye khari thi.",
+                    "urdu": "باہر ہانیہ گرم پراٹھا لیے کھڑی تھی۔",
+                    "english": "Outside stood Hania, holding a hot paratha."
+                  },
+                  {
+                    "id": "line-14",
+                    "romanUrdu": "Uske peechay Hamza aankhen mal raha tha.",
+                    "urdu": "اس کے پیچھے حمزہ آنکھیں مل رہا تھا۔",
+                    "english": "Behind her, Hamza was rubbing his eyes."
+                  },
+                  {
+                    "id": "line-15",
+                    "romanUrdu": "Hania ne poocha, 'Baba, aap theek hain?'",
+                    "urdu": "ہانیہ نے پوچھا، ’بابا، آپ ٹھیک ہیں؟‘",
+                    "english": "Hania asked, 'Baba, are you all right?'"
+                  },
+                  {
+                    "id": "line-16",
+                    "romanUrdu": "Alarm to baj gaya tha, lekin Dadi dastarkhan par nahin baith rahin.",
+                    "urdu": "الارم تو بج گیا تھا، لیکن دادی دسترخوان پر نہیں بیٹھ رہیں۔",
+                    "english": "The alarm did ring, but Dadi won't sit down at the dastarkhan."
+                  },
+                  {
+                    "id": "line-17",
+                    "romanUrdu": "Kehti hain, abhi dhol nahin baja.",
+                    "urdu": "کہتی ہیں، ابھی ڈھول نہیں بجا۔",
+                    "english": "She says the dhol hasn't played yet."
+                  },
+                  {
+                    "id": "line-18",
+                    "romanUrdu": "Baba Karam ne Hamza ki taraf dekha.",
+                    "urdu": "بابا کرم نے حمزہ کی طرف دیکھا۔",
+                    "english": "Baba Karam looked at Hamza."
+                  },
+                  {
+                    "id": "line-19",
+                    "romanUrdu": "Aur tumhare paanch alarm?",
+                    "urdu": "اور تمہارے پانچ الارم؟",
+                    "english": "And your five alarms?"
+                  },
+                  {
+                    "id": "line-20",
+                    "romanUrdu": "Hamza ne sar jhuka liya.",
+                    "urdu": "حمزہ نے سر جھکا لیا۔",
+                    "english": "Hamza hung his head."
+                  },
+                  {
+                    "id": "line-21",
+                    "romanUrdu": "Paanchon band kar ke phir so gaya tha.",
+                    "urdu": "پانچوں بند کر کے پھر سو گیا تھا۔",
+                    "english": "I turned off all five and went back to sleep."
+                  },
+                  {
+                    "id": "line-22",
+                    "romanUrdu": "Hania ki Dadi ne darwaza baja kar uthaya.",
+                    "urdu": "ہانیہ کی دادی نے دروازہ بجا کر اٹھایا۔",
+                    "english": "Hania's Dadi banged on the door and woke me up."
+                  },
+                  {
+                    "id": "line-23",
+                    "romanUrdu": "Baba Karam hans paray.",
+                    "urdu": "بابا کرم ہنس پڑے۔",
+                    "english": "Baba Karam burst out laughing."
+                  },
+                  {
+                    "id": "line-24",
+                    "romanUrdu": "Unhon ne dhol se chaadar hatayi aur usay kandhay par latka liya.",
+                    "urdu": "انہوں نے ڈھول سے چادر ہٹائی اور اسے کندھے پر لٹکا لیا۔",
+                    "english": "He took the sheet off the dhol and hung it on his shoulder."
+                  },
+                  {
+                    "id": "line-25",
+                    "romanUrdu": "Hamza phone ki light jala kar aagai chalne laga.",
+                    "urdu": "حمزہ فون کی لائٹ جلا کر آگے چلنے لگا۔",
+                    "english": "Hamza turned on his phone light and walked ahead."
+                  },
+                  {
+                    "id": "line-26",
+                    "romanUrdu": "Hania ke ghar ke neeche ruk kar Baba Karam ne dhol bajaya.",
+                    "urdu": "ہانیہ کے گھر کے نیچے رک کر بابا کرم نے ڈھول بجایا۔",
+                    "english": "Baba Karam stopped below Hania's house and played the dhol."
+                  },
+                  {
+                    "id": "line-27",
+                    "romanUrdu": "Dham dham!",
+                    "urdu": "دھم دھم!",
+                    "english": "Dham dham!"
+                  },
+                  {
+                    "id": "line-28",
+                    "romanUrdu": "Upar aik khirki khuli.",
+                    "urdu": "اوپر ایک کھڑکی کھلی۔",
+                    "english": "Up above, a window opened."
+                  },
+                  {
+                    "id": "line-29",
+                    "romanUrdu": "Dadi ne awaaz di, 'Baba Karam, aaj aap der se aaye hain!'",
+                    "urdu": "دادی نے آواز دی، ’بابا کرم، آج آپ دیر سے آئے ہیں!‘",
+                    "english": "Dadi called out, 'Baba Karam, you're late today!'"
+                  },
+                  {
+                    "id": "line-30",
+                    "romanUrdu": "Baba Karam muskuraye aur dhol aur zor se bajane lage.",
+                    "urdu": "بابا کرم مسکرائے اور ڈھول اور زور سے بجانے لگے۔",
+                    "english": "Baba Karam smiled and began to play the dhol even louder."
+                  }
+                ]
+              },
+              "questions": [
+                {
+                  "id": "jan27-l1-1",
+                  "level": 1,
+                  "sourceLineIds": [
+                    "line-10"
+                  ],
+                  "missingWords": [
+                    "khamoshi"
+                  ],
+                  "romanUrdu": "Gali mein ___ thi.",
+                  "urdu": "گلی میں ___ تھی۔",
+                  "english": "The street was silent.",
+                  "completedRomanUrdu": "Gali mein khamoshi thi.",
+                  "completedUrdu": "گلی میں خاموشی تھی۔",
+                  "completedEnglish": "The street was silent.",
+                  "choices": [
+                    {
+                      "value": "khamoshi",
+                      "romanUrdu": "khamoshi",
+                      "urdu": "خاموشی",
+                      "english": "silence"
+                    },
+                    {
+                      "value": "awaaz",
+                      "romanUrdu": "awaaz",
+                      "urdu": "آواز",
+                      "english": "voice"
+                    },
+                    {
+                      "value": "taal",
+                      "romanUrdu": "taal",
+                      "urdu": "تال",
+                      "english": "rhythm"
+                    }
+                  ],
+                  "answer": [
+                    "khamoshi"
+                  ]
+                },
+                {
+                  "id": "jan27-l1-2",
+                  "level": 1,
+                  "sourceLineIds": [
+                    "line-4"
+                  ],
+                  "missingWords": [
+                    "chaadar"
+                  ],
+                  "romanUrdu": "Baba Karam ne ghar aa kar dhol par purani ___ daali aur usay sandook ke upar rakh diya.",
+                  "urdu": "بابا کرم نے گھر آ کر ڈھول پر پرانی ___ ڈالی اور اسے صندوق کے اوپر رکھ دیا۔",
+                  "english": "Baba Karam went home, put an old sheet over the dhol and set it on top of the trunk.",
+                  "completedRomanUrdu": "Baba Karam ne ghar aa kar dhol par purani chaadar daali aur usay sandook ke upar rakh diya.",
+                  "completedUrdu": "بابا کرم نے گھر آ کر ڈھول پر پرانی چادر ڈالی اور اسے صندوق کے اوپر رکھ دیا۔",
+                  "completedEnglish": "Baba Karam went home, put an old sheet over the dhol and set it on top of the trunk.",
+                  "choices": [
+                    {
+                      "value": "chaadar",
+                      "romanUrdu": "chaadar",
+                      "urdu": "چادر",
+                      "english": "sheet"
+                    },
+                    {
+                      "value": "paratha",
+                      "romanUrdu": "paratha",
+                      "urdu": "پراٹھا",
+                      "english": "paratha"
+                    },
+                    {
+                      "value": "khirki",
+                      "romanUrdu": "khirki",
+                      "urdu": "کھڑکی",
+                      "english": "window"
+                    }
+                  ],
+                  "answer": [
+                    "chaadar"
+                  ]
+                },
+                {
+                  "id": "jan27-l1-3",
+                  "level": 1,
+                  "sourceLineIds": [
+                    "line-28"
+                  ],
+                  "missingWords": [
+                    "khirki"
+                  ],
+                  "romanUrdu": "Upar aik ___ khuli.",
+                  "urdu": "اوپر ایک ___ کھلی۔",
+                  "english": "Up above, a window opened.",
+                  "completedRomanUrdu": "Upar aik khirki khuli.",
+                  "completedUrdu": "اوپر ایک کھڑکی کھلی۔",
+                  "completedEnglish": "Up above, a window opened.",
+                  "choices": [
+                    {
+                      "value": "khirki",
+                      "romanUrdu": "khirki",
+                      "urdu": "کھڑکی",
+                      "english": "window"
+                    },
+                    {
+                      "value": "darwaza",
+                      "romanUrdu": "darwaza",
+                      "urdu": "دروازہ",
+                      "english": "door"
+                    },
+                    {
+                      "value": "mez",
+                      "romanUrdu": "mez",
+                      "urdu": "میز",
+                      "english": "table"
+                    }
+                  ],
+                  "answer": [
+                    "khirki"
+                  ]
+                },
+                {
+                  "id": "jan27-l2-1",
+                  "level": 2,
+                  "sourceLineIds": [
+                    "line-11"
+                  ],
+                  "missingWords": [
+                    "ungliyan",
+                    "taal"
+                  ],
+                  "romanUrdu": "Unki ___ charpai ki lakri par khud hi dhol ki ___ bajane lagin.",
+                  "urdu": "ان کی ___ چارپائی کی لکڑی پر خود ہی ڈھول کی ___ بجانے لگیں۔",
+                  "english": "On their own, his fingers began to play the rhythm of the dhol on the wood of the charpai.",
+                  "completedRomanUrdu": "Unki ungliyan charpai ki lakri par khud hi dhol ki taal bajane lagin.",
+                  "completedUrdu": "ان کی انگلیاں چارپائی کی لکڑی پر خود ہی ڈھول کی تال بجانے لگیں۔",
+                  "completedEnglish": "On their own, his fingers began to play the rhythm of the dhol on the wood of the charpai.",
+                  "choices": [
+                    {
+                      "value": "ungliyan",
+                      "romanUrdu": "ungliyan",
+                      "urdu": "انگلیاں",
+                      "english": "fingers"
+                    },
+                    {
+                      "value": "taal",
+                      "romanUrdu": "taal",
+                      "urdu": "تال",
+                      "english": "rhythm"
+                    },
+                    {
+                      "value": "aankhen",
+                      "romanUrdu": "aankhen",
+                      "urdu": "آنکھیں",
+                      "english": "eyes"
+                    }
+                  ],
+                  "answer": [
+                    "ungliyan",
+                    "taal"
+                  ]
+                },
+                {
+                  "id": "jan27-l2-2",
+                  "level": 2,
+                  "sourceLineIds": [
+                    "line-26"
+                  ],
+                  "missingWords": [
+                    "neeche",
+                    "bajaya"
+                  ],
+                  "romanUrdu": "Hania ke ghar ke ___ ruk kar Baba Karam ne dhol ___.",
+                  "urdu": "ہانیہ کے گھر کے ___ رک کر بابا کرم نے ڈھول ___۔",
+                  "english": "Baba Karam stopped below Hania's house and played the dhol.",
+                  "completedRomanUrdu": "Hania ke ghar ke neeche ruk kar Baba Karam ne dhol bajaya.",
+                  "completedUrdu": "ہانیہ کے گھر کے نیچے رک کر بابا کرم نے ڈھول بجایا۔",
+                  "completedEnglish": "Baba Karam stopped below Hania's house and played the dhol.",
+                  "choices": [
+                    {
+                      "value": "neeche",
+                      "romanUrdu": "neeche",
+                      "urdu": "نیچے",
+                      "english": "below"
+                    },
+                    {
+                      "value": "bajaya",
+                      "romanUrdu": "bajaya",
+                      "urdu": "بجایا",
+                      "english": "played"
+                    },
+                    {
+                      "value": "upar",
+                      "romanUrdu": "upar",
+                      "urdu": "اوپر",
+                      "english": "above"
+                    }
+                  ],
+                  "answer": [
+                    "neeche",
+                    "bajaya"
+                  ]
+                },
+                {
+                  "id": "jan27-l3-1",
+                  "level": 3,
+                  "sourceLineIds": [
+                    "line-1"
+                  ],
+                  "missingWords": [
+                    "raat",
+                    "mohallay",
+                    "jagaatay"
+                  ],
+                  "romanUrdu": "Chaalees saal se Baba Karam Ramadan ki har ___ dhol baja kar poore ___ ko sehri ke liye ___ thay.",
+                  "urdu": "چالیس سال سے بابا کرم رمضان کی ہر ___ ڈھول بجا کر پورے ___ کو سحری کے لیے ___ تھے۔",
+                  "english": "For forty years, on every night of Ramadan, Baba Karam had played his dhol to wake the whole neighborhood for sehri.",
+                  "completedRomanUrdu": "Chaalees saal se Baba Karam Ramadan ki har raat dhol baja kar poore mohallay ko sehri ke liye jagaatay thay.",
+                  "completedUrdu": "چالیس سال سے بابا کرم رمضان کی ہر رات ڈھول بجا کر پورے محلے کو سحری کے لیے جگاتے تھے۔",
+                  "completedEnglish": "For forty years, on every night of Ramadan, Baba Karam had played his dhol to wake the whole neighborhood for sehri.",
+                  "choices": [
+                    {
+                      "value": "raat",
+                      "romanUrdu": "raat",
+                      "urdu": "رات",
+                      "english": "night"
+                    },
+                    {
+                      "value": "mohallay",
+                      "romanUrdu": "mohallay",
+                      "urdu": "محلے",
+                      "english": "neighborhood"
+                    },
+                    {
+                      "value": "jagaatay",
+                      "romanUrdu": "jagaatay",
+                      "urdu": "جگاتے",
+                      "english": "wake someone up"
+                    },
+                    {
+                      "value": "gali",
+                      "romanUrdu": "gali",
+                      "urdu": "گلی",
+                      "english": "street"
+                    },
+                    {
+                      "value": "dost",
+                      "romanUrdu": "dost",
+                      "urdu": "دوست",
+                      "english": "friend"
+                    }
+                  ],
+                  "answer": [
+                    "raat",
+                    "mohallay",
+                    "jagaatay"
+                  ]
+                },
+                {
+                  "id": "jan27-l4-1",
+                  "level": 4,
+                  "sourceLineIds": [
+                    "line-13",
+                    "line-14"
+                  ],
+                  "missingWords": [
+                    "bahar",
+                    "paratha",
+                    "peechay",
+                    "aankhen"
+                  ],
+                  "romanUrdu": "___ Hania garam ___ liye khari thi. Uske ___ Hamza ___ mal raha tha.",
+                  "urdu": "___ ہانیہ گرم ___ لیے کھڑی تھی۔ اس کے ___ حمزہ ___ مل رہا تھا۔",
+                  "english": "Outside stood Hania, holding a hot paratha. Behind her, Hamza was rubbing his eyes.",
+                  "completedRomanUrdu": "Bahar Hania garam paratha liye khari thi. Uske peechay Hamza aankhen mal raha tha.",
+                  "completedUrdu": "باہر ہانیہ گرم پراٹھا لیے کھڑی تھی۔ اس کے پیچھے حمزہ آنکھیں مل رہا تھا۔",
+                  "completedEnglish": "Outside stood Hania, holding a hot paratha. Behind her, Hamza was rubbing his eyes.",
+                  "choices": [
+                    {
+                      "value": "bahar",
+                      "romanUrdu": "bahar",
+                      "urdu": "باہر",
+                      "english": "outside"
+                    },
+                    {
+                      "value": "paratha",
+                      "romanUrdu": "paratha",
+                      "urdu": "پراٹھا",
+                      "english": "paratha"
+                    },
+                    {
+                      "value": "peechay",
+                      "romanUrdu": "peechay",
+                      "urdu": "پیچھے",
+                      "english": "behind"
+                    },
+                    {
+                      "value": "aankhen",
+                      "romanUrdu": "aankhen",
+                      "urdu": "آنکھیں",
+                      "english": "eyes"
+                    },
+                    {
+                      "value": "garam",
+                      "romanUrdu": "garam",
+                      "urdu": "گرم",
+                      "english": "hot"
+                    },
+                    {
+                      "value": "dost",
+                      "romanUrdu": "dost",
+                      "urdu": "دوست",
+                      "english": "friend"
+                    }
+                  ],
+                  "answer": [
+                    "bahar",
+                    "paratha",
+                    "peechay",
+                    "aankhen"
+                  ]
+                }
+              ]
+            }
+          },
+          "flashcards": {
+            "enabled": true
+          },
+          "quiz": {
+            "enabled": true
+          },
+          "matching": {
+            "enabled": true
+          },
+          "riddles": {
+            "enabled": true
+          },
+          "memory": {
+            "enabled": true
+          },
+          "wordsearch": {
+            "enabled": true
+          },
+          "speedgrid": {
+            "enabled": true
+          },
+          "fallingwords": {
+            "enabled": true
+          }
+        }
+      }
+    </script>
+
+    <script src="/qr/assets/js/issue-loader.js"></script>
+    <script type="module" src="/qr/assets/js/index.js"></script>
+
+    <script>
+      const iconSrc = "https://img.icons8.com/color/96/like--v1.png";
+
+      for (let i = 0; i < 15; i++) {
+        const icon = document.createElement("img");
+        icon.src = iconSrc;
+        icon.classList.add("heart");
+        icon.style.left = Math.random() * 100 + "vw";
+        icon.style.animationDelay = Math.random() * 10 + "s";
+        icon.style.width = (16 + Math.random() * 10).toFixed(2) + "px";
+        icon.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + "s";
+        document.body.appendChild(icon);
+      }
+    </script>
+  </body>
+</html>
